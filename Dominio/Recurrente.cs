@@ -1,0 +1,110 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Dominio
+{
+    public class Recurrente : Pago
+    {
+        private DateTime _fechaDesde;
+        private DateTime? _fechaHasta;   // Este Puede ser Sin Valor para Pagos Recurrentes sin fin.
+
+        public Recurrente(MetodoDePago metodoDePago, Gasto gasto, Usuario usuario, string descripcion, double pago, DateTime fechaDesde, DateTime? fechaHasta = null) : base( metodoDePago, gasto, usuario, descripcion, pago)
+        {
+            _fechaDesde = fechaDesde;
+            _fechaHasta = fechaHasta;
+        } 
+
+        public override string CantidadCuotasRestantes()
+        {
+            string mensaje = "";
+            
+            if (_fechaHasta == null)
+            {
+                mensaje = " --> Recurrente";
+            }
+            else
+            {
+                int cantidadCuotas = MesesEntre(DateTime.Today.Date, _fechaHasta.Value.Date);
+                if (cantidadCuotas < 0) cantidadCuotas = 0;
+                if (cantidadCuotas > 0)  mensaje = $" --> Cuotas Restantes: {cantidadCuotas}";
+                if (cantidadCuotas == 0) mensaje = $" --> No quedan mas Cuotas";
+            }
+         
+            return mensaje;
+        }
+
+
+        public int MesesEntre(DateTime inicio, DateTime fin)
+        {
+            int m = (fin.Year - inicio.Year) * 12 + (fin.Month - inicio.Month);
+            
+            return m; // Aca tenia duda si sumarle 1  para considerar el mes actual o no. Si considerarlo no pagado o pagado.
+        }
+
+        public override double MontoTotal()
+        {
+            double total = _pago;
+
+            int cantidadMeses = MesesEntre(_fechaDesde, _fechaHasta.Value);
+
+            if (_fechaHasta == null)
+            {
+                total = _pago * 1.03;
+            }
+            else
+            {
+                
+              
+                if (cantidadMeses >= 10)
+                {
+                    total = _pago * 1.10;
+                }
+                else if( cantidadMeses >= 6)
+                {
+                    total = _pago * 1.05;
+                }
+                else if (cantidadMeses <= 5)
+                {
+                    total = _pago * 1.03;
+                }
+            }
+
+            return Math.Round(total, 2);
+        }
+
+        public override void Validar()
+        {
+            base.Validar();
+            if (_fechaDesde == DateTime.MinValue) throw new Exception("Fecha Desde tiene que ser valida");
+
+            if (_fechaHasta != null)
+            {
+                if (_fechaHasta == DateTime.MinValue) throw new Exception("Fecha Hasta tiene que ser valida");
+            }
+        }
+
+
+
+        /*
+        public override bool EsDelMes(int mes)
+        {
+            int anio = DateTime.Today.Year;
+            DateTime fechaInicialAlMes = new DateTime(anio,  mes, 1);
+            
+            
+            if (_fechaHasta == null)
+            {
+                return fechaInicialAlMes.Month <= mes;
+            }
+            else
+            {
+                
+                return fechaInicialAlMes.Month <= mes && _fechaHasta.Value.Month >= mes;
+            }
+        }
+        */
+    }
+}

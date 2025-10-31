@@ -1,0 +1,380 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+
+namespace Dominio
+{
+    public class Sistema
+    {
+
+        private List<Usuario> _usuarios = new List<Usuario>();
+        private List<Equipo> _equipos = new List<Equipo>();
+        private List<Gasto> _gastos = new List<Gasto>();
+        private List<Pago> _pagos = new List<Pago>();
+
+        private static Sistema s_instancia;
+
+        public static Sistema Instancia
+        {
+            get
+            {
+                if (s_instancia == null) s_instancia = new Sistema();
+                return s_instancia;
+            }
+        }
+
+        private Sistema()
+        {
+            //PRECARGAS
+            PrecargaDeEquipos();
+            PrecargaDeUsuarios();
+            PrecargaDeGastos();
+            PrecargaDePagos();
+
+
+        }
+
+        public List<Usuario> Usuarios
+        {
+            get { return _usuarios; }
+        }
+
+        public List<Pago> Pagos
+        {
+            get { return _pagos; }
+        }
+
+        public List<Equipo> Equipos
+        {
+            get { return _equipos; }
+        }
+
+        //PRECARGAS
+        #region METODOS PRECARGAS
+
+        public void PrecargaDeEquipos()
+        {
+            AltaEquipo(new Equipo("Este"));
+            AltaEquipo(new Equipo("Oeste"));
+            AltaEquipo(new Equipo("Norte"));
+            AltaEquipo(new Equipo("Sur"));
+        }
+
+        public void PrecargaDeUsuarios()
+        {
+
+            AltaUsuario(new Usuario("Juan", "Pedro", "juanpedro1", "", EquipoPorId(1), new DateTime(2025, 01, 01)));
+            AltaUsuario(new Usuario("Lucía", "Gomez", "lucia2025", "", EquipoPorId(2), new DateTime(2025, 01, 02)));
+            AltaUsuario(new Usuario("Martín", "Rodríguez", "martinr89", "", EquipoPorId(3), new DateTime(2025, 01, 03)));
+            AltaUsuario(new Usuario("Sofía", "Fernández", "sofiaf123", "", EquipoPorId(4), new DateTime(2025, 01, 04)));
+            AltaUsuario(new Usuario("Diego", "Perez", "diegopz88", "", EquipoPorId(1), new DateTime(2025, 01, 05)));
+            AltaUsuario(new Usuario("Valentina", "Lopez", "valenlopez", "", EquipoPorId(2), new DateTime(2025, 01, 06)));
+            AltaUsuario(new Usuario("Nicolás", "Silva", "nicosilva9", "", EquipoPorId(3), new DateTime(2025, 01, 07)));
+            AltaUsuario(new Usuario("Camila", "Torres", "camitorres", "", EquipoPorId(4), new DateTime(2025, 01, 08)));
+            AltaUsuario(new Usuario("Agustín", "Ramírez", "agusrami25", "", EquipoPorId(1), new DateTime(2025, 01, 09)));
+            AltaUsuario(new Usuario("Florencia", "Martínez", "flormartz", "", EquipoPorId(2), new DateTime(2025, 01, 10)));
+            AltaUsuario(new Usuario("Tomás", "Sanchez", "tomsan123", "", EquipoPorId(3), new DateTime(2025, 01, 11)));
+            AltaUsuario(new Usuario("Carolina", "Vega", "carovega1", "", EquipoPorId(4), new DateTime(2025, 01, 12)));
+            AltaUsuario(new Usuario("Federico", "Cruz", "fedcruz88", "", EquipoPorId(1), new DateTime(2025, 01, 13)));
+            AltaUsuario(new Usuario("Julieta", "Morales", "juliemor25", "", EquipoPorId(2), new DateTime(2025, 01, 14)));
+            AltaUsuario(new Usuario("Matías", "Herrera", "matiherr9", "", EquipoPorId(3), new DateTime(2025, 01, 15)));
+            AltaUsuario(new Usuario("Antonella", "Suarez", "antosuarez", "", EquipoPorId(4), new DateTime(2025, 01, 16)));
+            AltaUsuario(new Usuario("Sebastián", "Navarro", "sebnavarro", "", EquipoPorId(1), new DateTime(2025, 01, 17)));
+            AltaUsuario(new Usuario("Paula", "Castro", "paulacast", "", EquipoPorId(2), new DateTime(2025, 01, 18)));
+            AltaUsuario(new Usuario("Bruno", "Molina", "brunomol88", "", EquipoPorId(3), new DateTime(2025, 01, 19)));
+            AltaUsuario(new Usuario("Milagros", "Domínguez", "miladom25", "", EquipoPorId(4), new DateTime(2025, 01, 20)));
+            AltaUsuario(new Usuario("Gonzalo", "Rios", "gonrios123", "", EquipoPorId(1), new DateTime(2025, 01, 21)));
+            AltaUsuario(new Usuario("Rocío", "Acosta", "rocioaco88", "", EquipoPorId(2), new DateTime(2025, 01, 22)));
+
+
+
+
+
+
+        }
+
+
+        public void PrecargaDeGastos()
+        {
+            AltaGasto(new Gasto("Combustible", "Nafta para Auto"));
+            AltaGasto(new Gasto("Almuerzo", "Comida durante jornada laboral"));
+            AltaGasto(new Gasto("Estacionamiento", "Pago de estacionamiento diario"));
+            AltaGasto(new Gasto("Peaje", "Costo de peajes en ruta"));
+            AltaGasto(new Gasto("Viáticos", "Gastos de viaje por trabajo"));
+            AltaGasto(new Gasto("Material de Oficina", "Compra de insumos como papel y bolígrafos"));
+            AltaGasto(new Gasto("Internet", "Pago mensual del servicio de internet"));
+            AltaGasto(new Gasto("Teléfono", "Recarga o factura de celular corporativo"));
+            AltaGasto(new Gasto("Capacitación", "Cursos o talleres para empleados"));
+            AltaGasto(new Gasto("Mantenimiento Vehículo", "Servicio técnico y reparaciones"));
+
+        }
+
+        public void PrecargaDePagos()
+        {
+            // === PAGOS FINALIZADOS (5) ===
+            AltaPago(new Recurrente(MetodoDePago.CREDITO, BuscarGastoPorNombre("Estacionamiento"), BuscarUsuarioPorCorreo("juaped@laempresa.com"), "Estacionamiento mensual", 320.75, new DateTime(2024, 01, 01), new DateTime(2024, 06, 01)));
+            AltaPago(new Recurrente(MetodoDePago.DEBITO, BuscarGastoPorNombre("Combustible"), BuscarUsuarioPorCorreo("lucgom@laempresa.com"), "Carga de nafta", 150.00, new DateTime(2024, 02, 01), new DateTime(2024, 05, 01)));
+            AltaPago(new Recurrente(MetodoDePago.EFECTIVO, BuscarGastoPorNombre("Almuerzo"), BuscarUsuarioPorCorreo("marrod@laempresa.com"), "Almuerzo diario", 75.50, new DateTime(2024, 01, 15), new DateTime(2024, 04, 15)));
+            AltaPago(new Recurrente(MetodoDePago.CREDITO, BuscarGastoPorNombre("Peaje"), BuscarUsuarioPorCorreo("soffer@laempresa.com"), "Peajes en ruta", 210.00, new DateTime(2024, 03, 01), new DateTime(2024, 07, 01)));
+            AltaPago(new Recurrente(MetodoDePago.DEBITO, BuscarGastoPorNombre("Viáticos"), BuscarUsuarioPorCorreo("dieper@laempresa.com"), "Viáticos de viaje", 480.25, new DateTime(2024, 02, 10), new DateTime(2024, 08, 10)));
+
+            // === PAGOS CON CUOTAS >10 (6) ===
+            AltaPago(new Recurrente(MetodoDePago.CREDITO, BuscarGastoPorNombre("Internet"), BuscarUsuarioPorCorreo("vallop@laempresa.com"), "Servicio de internet", 120.00, new DateTime(2024, 01, 01), new DateTime(2025, 01, 01)));
+            AltaPago(new Recurrente(MetodoDePago.DEBITO, BuscarGastoPorNombre("Teléfono"), BuscarUsuarioPorCorreo("nicsil@laempresa.com"), "Plan de celular", 95.00, new DateTime(2024, 02, 01), new DateTime(2025, 02, 01)));
+            AltaPago(new Recurrente(MetodoDePago.EFECTIVO, BuscarGastoPorNombre("Capacitación"), BuscarUsuarioPorCorreo("camtor@laempresa.com"), "Curso de liderazgo", 450.00, new DateTime(2024, 03, 01), new DateTime(2025, 03, 01)));
+            AltaPago(new Recurrente(MetodoDePago.CREDITO, BuscarGastoPorNombre("Material de Oficina"), BuscarUsuarioPorCorreo("aguram@laempresa.com"), "Compra de insumos", 65.00, new DateTime(2024, 04, 01), new DateTime(2025, 04, 01)));
+            AltaPago(new Recurrente(MetodoDePago.DEBITO, BuscarGastoPorNombre("Mantenimiento Vehículo"), BuscarUsuarioPorCorreo("flomar@laempresa.com"), "Revisión técnica", 500.00, new DateTime(2024, 05, 01), new DateTime(2025, 05, 01)));
+            AltaPago(new Recurrente(MetodoDePago.EFECTIVO, BuscarGastoPorNombre("Estacionamiento"), BuscarUsuarioPorCorreo("tomsan@laempresa.com"), "Estacionamiento privado", 300.00, new DateTime(2024, 06, 01)));
+
+            // === PAGOS CON CUOTAS ENTRE 6-9 (7) ===
+            AltaPago(new Recurrente(MetodoDePago.CREDITO, BuscarGastoPorNombre("Combustible"), BuscarUsuarioPorCorreo("carveg@laempresa.com"), "Carga mensual", 180.00, new DateTime(2024, 07, 01), new DateTime(2025, 02, 01)));
+            AltaPago(new Recurrente(MetodoDePago.DEBITO, BuscarGastoPorNombre("Almuerzo"), BuscarUsuarioPorCorreo("fedcru@laempresa.com"), "Menú ejecutivo", 60.00, new DateTime(2024, 08, 01), new DateTime(2025, 03, 01)));
+            AltaPago(new Recurrente(MetodoDePago.EFECTIVO, BuscarGastoPorNombre("Peaje"), BuscarUsuarioPorCorreo("julmor@laempresa.com"), "Peajes semanales", 220.00, new DateTime(2024, 09, 01), new DateTime(2025, 04, 01)));
+            AltaPago(new Recurrente(MetodoDePago.CREDITO, BuscarGastoPorNombre("Viáticos"), BuscarUsuarioPorCorreo("mather@laempresa.com"), "Viáticos regionales", 410.00, new DateTime(2024, 10, 01), new DateTime(2025, 05, 01)));
+            AltaPago(new Recurrente(MetodoDePago.DEBITO, BuscarGastoPorNombre("Internet"), BuscarUsuarioPorCorreo("antsua@laempresa.com"), "Internet corporativo", 130.00, new DateTime(2024, 11, 01), new DateTime(2025, 06, 01)));
+            AltaPago(new Recurrente(MetodoDePago.EFECTIVO, BuscarGastoPorNombre("Teléfono"), BuscarUsuarioPorCorreo("sebnav@laempresa.com"), "Teléfono fijo", 85.00, new DateTime(2024, 12, 01), new DateTime(2025, 07, 01)));
+            AltaPago(new Recurrente(MetodoDePago.CREDITO, BuscarGastoPorNombre("Capacitación"), BuscarUsuarioPorCorreo("paucas@laempresa.com"), "Seminario técnico", 470.00, new DateTime(2025, 01, 01)));
+
+            // === PAGOS CON CUOTAS ENTRE 1-5 (7) ===
+            AltaPago(new Recurrente(MetodoDePago.DEBITO, BuscarGastoPorNombre("Material de Oficina"), BuscarUsuarioPorCorreo("brumol@laempresa.com"), "Papelería básica", 55.00, new DateTime(2025, 02, 01), new DateTime(2025, 06, 01)));
+            AltaPago(new Recurrente(MetodoDePago.EFECTIVO, BuscarGastoPorNombre("Mantenimiento Vehículo"), BuscarUsuarioPorCorreo("mildom@laempresa.com"), "Cambio de aceite", 110.00, new DateTime(2025, 03, 01), new DateTime(2025, 07, 01)));
+            AltaPago(new Recurrente(MetodoDePago.CREDITO, BuscarGastoPorNombre("Estacionamiento"), BuscarUsuarioPorCorreo("gonrio@laempresa.com"), "Estacionamiento ocasional", 45.00, new DateTime(2025, 04, 01), new DateTime(2025, 08, 01)));
+            AltaPago(new Recurrente(MetodoDePago.DEBITO, BuscarGastoPorNombre("Combustible"), BuscarUsuarioPorCorreo("rocaco@laempresa.com"), "Nafta semanal", 140.00, new DateTime(2025, 05, 01), new DateTime(2025, 09, 01)));
+            AltaPago(new Recurrente(MetodoDePago.EFECTIVO, BuscarGastoPorNombre("Almuerzo"), BuscarUsuarioPorCorreo("juaped@laempresa.com"), "Almuerzo de equipo", 95.00, new DateTime(2025, 06, 01), new DateTime(2025, 10, 01)));
+            AltaPago(new Recurrente(MetodoDePago.CREDITO, BuscarGastoPorNombre("Peaje"), BuscarUsuarioPorCorreo("lucgom@laempresa.com"), "Peaje urbano", 60.00, new DateTime(2025, 07, 01), new DateTime(2025, 11, 01)));
+            AltaPago(new Recurrente(MetodoDePago.DEBITO, BuscarGastoPorNombre("Viáticos"), BuscarUsuarioPorCorreo("marrod@laempresa.com"), "Viáticos cortos", 250.00, new DateTime(2025, 08, 01)));
+
+
+
+
+            // === PAGOS ÚNICOS (17) ===
+            AltaPago(new Unico(MetodoDePago.CREDITO, BuscarGastoPorNombre("Estacionamiento"), BuscarUsuarioPorCorreo("juaped@laempresa.com"), "Estacionamiento de Autos", 320.75, new DateTime(2025, 03, 22), 102133));
+            AltaPago(new Unico(MetodoDePago.DEBITO, BuscarGastoPorNombre("Combustible"), BuscarUsuarioPorCorreo("lucgom@laempresa.com"), "Carga de nafta", 150.00, new DateTime(2025, 03, 23), 102134));
+            AltaPago(new Unico(MetodoDePago.EFECTIVO, BuscarGastoPorNombre("Almuerzo"), BuscarUsuarioPorCorreo("marrod@laempresa.com"), "Almuerzo ejecutivo", 75.50, new DateTime(2025, 03, 24), 102135));
+            AltaPago(new Unico(MetodoDePago.CREDITO, BuscarGastoPorNombre("Peaje"), BuscarUsuarioPorCorreo("soffer@laempresa.com"), "Peaje en ruta", 210.00, new DateTime(2025, 03, 25), 102136));
+            AltaPago(new Unico(MetodoDePago.DEBITO, BuscarGastoPorNombre("Viáticos"), BuscarUsuarioPorCorreo("dieper@laempresa.com"), "Viáticos por reunión", 480.25, new DateTime(2025, 03, 26), 102137));
+            AltaPago(new Unico(MetodoDePago.EFECTIVO, BuscarGastoPorNombre("Material de Oficina"), BuscarUsuarioPorCorreo("vallop@laempresa.com"), "Compra de papel y lapiceras", 65.00, new DateTime(2025, 03, 27), 102138));
+            AltaPago(new Unico(MetodoDePago.CREDITO, BuscarGastoPorNombre("Internet"), BuscarUsuarioPorCorreo("nicsil@laempresa.com"), "Pago mensual de internet", 120.00, new DateTime(2025, 03, 28), 102139));
+            AltaPago(new Unico(MetodoDePago.DEBITO, BuscarGastoPorNombre("Teléfono"), BuscarUsuarioPorCorreo("camtor@laempresa.com"), "Recarga de celular", 95.00, new DateTime(2025, 03, 29), 102140));
+            AltaPago(new Unico(MetodoDePago.EFECTIVO, BuscarGastoPorNombre("Capacitación"), BuscarUsuarioPorCorreo("aguram@laempresa.com"), "Curso de Excel", 450.00, new DateTime(2025, 03, 30), 102141));
+            AltaPago(new Unico(MetodoDePago.CREDITO, BuscarGastoPorNombre("Mantenimiento Vehículo"), BuscarUsuarioPorCorreo("flomar@laempresa.com"), "Cambio de neumáticos", 500.00, new DateTime(2025, 03, 31), 102142));
+            AltaPago(new Unico(MetodoDePago.DEBITO, BuscarGastoPorNombre("Estacionamiento"), BuscarUsuarioPorCorreo("tomsan@laempresa.com"), "Estacionamiento por evento", 300.00, new DateTime(2025, 04, 01), 102143));
+            AltaPago(new Unico(MetodoDePago.EFECTIVO, BuscarGastoPorNombre("Combustible"), BuscarUsuarioPorCorreo("carveg@laempresa.com"), "Carga de combustible", 180.00, new DateTime(2025, 04, 02), 102144));
+            AltaPago(new Unico(MetodoDePago.CREDITO, BuscarGastoPorNombre("Almuerzo"), BuscarUsuarioPorCorreo("fedcru@laempresa.com"), "Almuerzo de equipo", 60.00, new DateTime(2025, 04, 03), 102145));
+            AltaPago(new Unico(MetodoDePago.DEBITO, BuscarGastoPorNombre("Peaje"), BuscarUsuarioPorCorreo("julmor@laempresa.com"), "Peaje urbano", 220.00, new DateTime(2025, 04, 04), 102146));
+            AltaPago(new Unico(MetodoDePago.EFECTIVO, BuscarGastoPorNombre("Viáticos"), BuscarUsuarioPorCorreo("mather@laempresa.com"), "Viáticos por capacitación", 410.00, new DateTime(2025, 04, 05), 102147));
+            AltaPago(new Unico(MetodoDePago.CREDITO, BuscarGastoPorNombre("Internet"), BuscarUsuarioPorCorreo("antsua@laempresa.com"), "Internet de oficina", 130.00, new DateTime(2025, 04, 06), 102148));
+            AltaPago(new Unico(MetodoDePago.DEBITO, BuscarGastoPorNombre("Teléfono"), BuscarUsuarioPorCorreo("sebnav@laempresa.com"), "Pago de factura móvil", 85.00, new DateTime(2025, 04, 07), 102149));
+
+
+        }
+
+        #endregion
+
+
+        #region METODOS DE USUARIO
+
+        public void AltaUsuario(Usuario unUsuario)
+        {
+            if (unUsuario == null) throw new Exception("El objecto usuario no puede ser nulo.");
+            
+            string correo = GenerarCorreo(unUsuario);
+            unUsuario.Email = correo.ToLower();
+            unUsuario.Validar();
+            _usuarios.Add(unUsuario);
+        }
+
+
+        public Usuario BuscarUsuarioPorCorreo(string correo)
+        {
+            string elCorreo = correo.ToLower();
+            Usuario buscado = null;
+            int i = 0;
+            while (buscado == null && i < _usuarios.Count)
+            {
+                if (_usuarios[i].Email == elCorreo) buscado = _usuarios[i];
+                i++;
+            }
+
+            return buscado;
+        }
+
+        public List<Usuario> UsuariosPorEquipo(int id)
+        {
+            Equipo elEquipo = EquipoPorId(id);
+            if (elEquipo == null) throw new Exception("El Equipo no existe.");
+
+            List<Usuario> listado = new List<Usuario>();
+            foreach(Usuario u in _usuarios)
+            {
+                if(u.Equipo.Equals(elEquipo)) listado.Add(u);  
+            }
+
+            return listado;
+        }
+
+        #endregion
+
+        #region METODOS DE EQUIPO
+        public void AltaEquipo(Equipo unEquipo)
+        {
+            if (unEquipo == null) throw new Exception("El objecto Equipo no puede ser nulo.");
+            unEquipo.Validar();
+            _equipos.Add(unEquipo);
+        }
+
+        public Equipo EquipoPorId(int id)
+        {
+            Equipo buscado = null;
+            int i = 0;
+            while (buscado == null && i < _equipos.Count)
+            {
+                if (_equipos[i].IdEquipo == id) buscado = _equipos[i];
+                i++;
+            }
+
+            return buscado;
+        }
+
+        #endregion
+
+        #region METODOS DE GASTOS
+
+        public void AltaGasto(Gasto unGasto)
+        {
+            if (unGasto == null) throw new Exception("El objecto Gasto no puede ser nulo.");
+            unGasto.Validar();
+            
+            _gastos.Add(unGasto);
+        }
+
+#endregion
+
+        #region METODOS DE PAGOS
+
+
+        public void AltaPago(Pago unPago)
+        {
+            if (unPago == null) throw new Exception("El objecto Pago no puede ser nulo.");
+            unPago.Validar();
+
+            _pagos.Add(unPago);
+        }
+
+
+        public Gasto BuscarGastoPorNombre(string nombre)
+        {
+            Gasto buscado = null;
+            int i = 0;
+            while (buscado == null && i < _gastos.Count)
+            {
+                if (_gastos[i].Nombre == nombre) buscado = _gastos[i];
+                i++;
+            }
+
+            return buscado;
+        }
+
+
+
+        /// <summary>
+        /// 
+        /// Este Es un Metodo Para Realizar una Lista de todos los Pagos que Realizo un Usuario.
+        /// Primero se identifica al Usuario por su correo Electronico, Que para el sistema es Unico.
+        /// Se recorre toda la lista de Pagos para identificar si el pago correspondiente es del Usuario seleccionado 
+        /// Con cada Confirmacion se Agrega el Pago encontrado, a una nueva lista de Pagos.
+        /// 
+        /// </summary>
+        /// <param name="correo"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public List<Pago> PagosPorUsuario(string correo)
+        {
+            List<Pago> listado = new List<Pago>();
+
+            Usuario elUsuario = BuscarUsuarioPorCorreo(correo);
+            if (elUsuario == null) throw new Exception("Usuario no Existe");
+            foreach (Pago p in _pagos)
+            {
+                if (p.PagoEsDeUsuario(elUsuario)) listado.Add(p);
+            }
+
+            return listado;
+        }
+
+        #endregion
+
+
+        #region METODOS GENERALES
+
+        /// <summary>
+        /// 
+        /// 
+        /// 
+        /// </summary>
+        /// <param name="elUsuario"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        
+        public string GenerarCorreo(Usuario elUsuario)
+        {
+            if (elUsuario == null) throw new Exception("El usuario no puede ser nulo");
+
+            string crearEmail = "";
+            string nombre = PalabraReducida(elUsuario.Nombre).ToLower();
+            string apellido = PalabraReducida(elUsuario.Apellido.ToLower());
+            string dominio = "@laempresa.com";
+
+            int num = 1;
+            crearEmail = nombre + apellido + dominio;
+            elUsuario.Email = crearEmail;
+
+            while (_usuarios.Contains(elUsuario))
+            {
+                crearEmail = nombre + apellido + num + dominio;
+                elUsuario.Email = crearEmail;
+                num++;
+            }
+
+            return crearEmail;
+
+        }
+
+        public string PalabraReducida(string palabra)
+        {
+            string reducida = "";
+
+            for(int x = 0; x < 3 && x < palabra.Length; x++)
+            {
+               
+                reducida += palabra[x];
+            }
+
+            return reducida;
+        }
+
+        #endregion
+
+        ////////////////////////////////////////////////
+        // IGNORAR
+        ////////////////////////////////////////////////
+        /*
+        public List<Gasto> ListarGastosMensual(int mes)
+        {
+            List<Gasto> listado = new List<Gasto>();
+
+            foreach (Pago p in _pagos)
+            {
+                if (p.EsDelMes(mes)) listado.Add(p.Gasto);
+            }
+
+            return listado;
+        }
+        */
+    }
+}
