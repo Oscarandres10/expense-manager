@@ -22,8 +22,13 @@ namespace Dominio
         public string Nombre
         {
             get { return _nombre; }
+            set { _nombre = value; }
         }
-
+        public string Descripcion
+        {
+            get { return _descripcion; }
+            set { _descripcion = value; }
+        }
 
         public override string ToString()
         {

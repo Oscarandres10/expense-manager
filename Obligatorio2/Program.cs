@@ -9,6 +9,9 @@ namespace Obligatorio2
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
+            //Session para Login
+            builder.Services.AddSession();
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -26,6 +29,8 @@ namespace Obligatorio2
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
 
+            //Session para Login
+            app.UseSession();
             app.Run();
         }
     }

@@ -1,0 +1,33 @@
+﻿
+@{
+    ViewData["Title"] = "Login";
+}
+
+<h1>Login</h1>
+<br />
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+<br />
+<p>LOGIN DE GERENTE</p>
+<br />
+<form action="/usuarios/login" method="post">
+    <input type="text" name="email" value="juaped@laempresa.com"/>
+    <br />
+        <input type="password" name="pass" value="juanpedro1"/>
+    <br />
+        <input type="submit" value="Login"/>
+</form>
+
+<br />
+
+<p>LOGIN DE EMPLEADO</p>
+<br />
+<form action="/usuarios/login" method="post">
+    <input type="text" name="email" value="marrod@laempresa.com" />
+    <br />
+    <input type="password" name="pass" value="martinr89" />
+    <br />
+    <input type="submit" value="Login" />
+</form>

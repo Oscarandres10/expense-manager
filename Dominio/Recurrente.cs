@@ -11,7 +11,7 @@ namespace Dominio
         private DateTime _fechaDesde;
         private DateTime? _fechaHasta;   // Este Puede ser Sin Valor para Pagos Recurrentes sin fin.
 
-        public Recurrente(MetodoDePago metodoDePago, Gasto gasto, Usuario usuario, string descripcion, double pago, DateTime fechaDesde, DateTime? fechaHasta = null) : base( metodoDePago, gasto, usuario, descripcion, pago)
+        public Recurrente(MetodoDePago metodoDePago, Gasto gasto, Usuario usuario, string descripcion, double monto, DateTime fechaDesde, DateTime? fechaHasta = null) : base( metodoDePago, gasto, usuario, descripcion, monto)
         {
             _fechaDesde = fechaDesde;
             _fechaHasta = fechaHasta;
@@ -46,29 +46,27 @@ namespace Dominio
 
         public override double MontoTotal()
         {
-            double total = _pago;
-
-            int cantidadMeses = MesesEntre(_fechaDesde, _fechaHasta.Value);
+            double total = _monto;
 
             if (_fechaHasta == null)
             {
-                total = _pago * 1.03;
+                total = _monto * 1.03;
             }
             else
             {
-                
-              
+                int cantidadMeses = MesesEntre(_fechaDesde, _fechaHasta.Value);
+
                 if (cantidadMeses >= 10)
                 {
-                    total = _pago * 1.10;
+                    total = _monto * 1.10;
                 }
                 else if( cantidadMeses >= 6)
                 {
-                    total = _pago * 1.05;
+                    total = _monto * 1.05;
                 }
                 else if (cantidadMeses <= 5)
                 {
-                    total = _pago * 1.03;
+                    total = _monto * 1.03;
                 }
             }
 
@@ -88,23 +86,31 @@ namespace Dominio
 
 
 
-        /*
-        public override bool EsDelMes(int mes)
+        
+        public override bool EsDelMes(int mes, int year)
         {
-            int anio = DateTime.Today.Year;
-            DateTime fechaInicialAlMes = new DateTime(anio,  mes, 1);
-            
-            
+
+            DateTime esteMes = new DateTime(year, mes, 1);
+
             if (_fechaHasta == null)
             {
-                return fechaInicialAlMes.Month <= mes;
+                return _fechaDesde <= esteMes;
             }
             else
             {
-                
-                return fechaInicialAlMes.Month <= mes && _fechaHasta.Value.Month >= mes;
+                return _fechaDesde <= esteMes && _fechaHasta >= esteMes;
             }
         }
-        */
+
+
+        public override string TipoPago()
+        {
+            return "Recurrente";
+        }
+
+        public override string FechaDePago()
+        {
+            return _fechaDesde.ToShortDateString();
+        }
     }
 }

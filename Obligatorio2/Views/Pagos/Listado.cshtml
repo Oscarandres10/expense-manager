@@ -1,0 +1,54 @@
+﻿@using Dominio;
+@{
+    ViewData["Title"] = "Listado";
+}
+
+<h1>Todos los Pagos</h1>
+
+<table class="table table-striped">
+    <tr>
+        <td>Tipo</td>
+        <td>Descripcion</td>
+        <td>Fecha</td>
+        <td>Metodo de Pago</td>
+        <td>Monto</td>
+    </tr>
+
+    @foreach(Pago p in ViewBag.Listado)
+    {//mp, g, u, descripcion, monto, fecha, nroRecibo
+        <tr>
+            <td>@p.TipoPago()</td>
+            <td>@p.Descripcion</td>
+            <td>@p.FechaDePago()</td>
+            <td>@p.MetodoDePago</td>
+            <td>@p.MontoTotal()</td>
+        </tr>
+    }
+</table>
+<br />
+<hr />
+<br /><br />
+<h2>Listado de Pagos en Mes Actual</h2>
+<table class="table table-striped">
+    <tr>
+        <td>Tipo</td>
+        <td>Descripcion</td>
+        <td>Fecha</td>
+        <td>Metodo de Pago</td>
+        <td>Monto</td>
+    </tr>
+    
+    @foreach (Pago p in ViewBag.ListadoMensual)
+    {
+        //mp, g, u, descripcion, monto, fecha, nroRecibo
+     <tr>
+     
+         <td>@p.TipoPago()</td>
+         <td>@p.Descripcion</td>
+         <td>@p.FechaDePago()</td>
+         <td>@p.MetodoDePago</td>
+         <td>@p.MontoTotal()</td>
+    
+     </tr>
+    }
+</table>

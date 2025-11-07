@@ -1,0 +1,17 @@
+﻿@using Dominio;
+@model Usuario;
+@{
+    ViewData["Title"] = "Perfil";
+}
+
+<h1>Perfil</h1>
+<br />
+
+<p>Email: @Model.Email</p>
+<p>Nombre: @Model.Nombre</p>
+<p>Apellido: @Model.Apellido</p>
+<p>Fecha de Ingreso: @Model.Fecha</p>
+<p>Rol: @Model.Rol.ToString()</p>
+<p>Equipo: @Model.Equipo.Nombre</p>
+<p>Gastos del Mes: $@ViewBag.TotalPagos</p>
+

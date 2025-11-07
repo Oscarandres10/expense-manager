@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.VisualBasic;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -44,11 +45,14 @@ namespace Dominio
             get { return _usuarios; }
         }
 
+        public List<Gasto> Gastos
+        {
+            get { return _gastos; }
+        }
         public List<Pago> Pagos
         {
             get { return _pagos; }
         }
-
         public List<Equipo> Equipos
         {
             get { return _equipos; }
@@ -68,28 +72,28 @@ namespace Dominio
         public void PrecargaDeUsuarios()
         {
 
-            AltaUsuario(new Usuario("Juan", "Pedro", "juanpedro1", "", EquipoPorId(1), new DateTime(2025, 01, 01)));
-            AltaUsuario(new Usuario("Lucía", "Gomez", "lucia2025", "", EquipoPorId(2), new DateTime(2025, 01, 02)));
-            AltaUsuario(new Usuario("Martín", "Rodríguez", "martinr89", "", EquipoPorId(3), new DateTime(2025, 01, 03)));
-            AltaUsuario(new Usuario("Sofía", "Fernández", "sofiaf123", "", EquipoPorId(4), new DateTime(2025, 01, 04)));
-            AltaUsuario(new Usuario("Diego", "Perez", "diegopz88", "", EquipoPorId(1), new DateTime(2025, 01, 05)));
-            AltaUsuario(new Usuario("Valentina", "Lopez", "valenlopez", "", EquipoPorId(2), new DateTime(2025, 01, 06)));
-            AltaUsuario(new Usuario("Nicolás", "Silva", "nicosilva9", "", EquipoPorId(3), new DateTime(2025, 01, 07)));
-            AltaUsuario(new Usuario("Camila", "Torres", "camitorres", "", EquipoPorId(4), new DateTime(2025, 01, 08)));
-            AltaUsuario(new Usuario("Agustín", "Ramírez", "agusrami25", "", EquipoPorId(1), new DateTime(2025, 01, 09)));
-            AltaUsuario(new Usuario("Florencia", "Martínez", "flormartz", "", EquipoPorId(2), new DateTime(2025, 01, 10)));
-            AltaUsuario(new Usuario("Tomás", "Sanchez", "tomsan123", "", EquipoPorId(3), new DateTime(2025, 01, 11)));
-            AltaUsuario(new Usuario("Carolina", "Vega", "carovega1", "", EquipoPorId(4), new DateTime(2025, 01, 12)));
-            AltaUsuario(new Usuario("Federico", "Cruz", "fedcruz88", "", EquipoPorId(1), new DateTime(2025, 01, 13)));
-            AltaUsuario(new Usuario("Julieta", "Morales", "juliemor25", "", EquipoPorId(2), new DateTime(2025, 01, 14)));
-            AltaUsuario(new Usuario("Matías", "Herrera", "matiherr9", "", EquipoPorId(3), new DateTime(2025, 01, 15)));
-            AltaUsuario(new Usuario("Antonella", "Suarez", "antosuarez", "", EquipoPorId(4), new DateTime(2025, 01, 16)));
-            AltaUsuario(new Usuario("Sebastián", "Navarro", "sebnavarro", "", EquipoPorId(1), new DateTime(2025, 01, 17)));
-            AltaUsuario(new Usuario("Paula", "Castro", "paulacast", "", EquipoPorId(2), new DateTime(2025, 01, 18)));
-            AltaUsuario(new Usuario("Bruno", "Molina", "brunomol88", "", EquipoPorId(3), new DateTime(2025, 01, 19)));
-            AltaUsuario(new Usuario("Milagros", "Domínguez", "miladom25", "", EquipoPorId(4), new DateTime(2025, 01, 20)));
-            AltaUsuario(new Usuario("Gonzalo", "Rios", "gonrios123", "", EquipoPorId(1), new DateTime(2025, 01, 21)));
-            AltaUsuario(new Usuario("Rocío", "Acosta", "rocioaco88", "", EquipoPorId(2), new DateTime(2025, 01, 22)));
+            AltaUsuario(new Usuario("Juan", "Pedro", "juanpedro1", "", EquipoPorId(1), new DateTime(2025, 01, 01), Rol.Gerente));
+            AltaUsuario(new Usuario("Lucía", "Gomez", "lucia2025", "", EquipoPorId(2), new DateTime(2025, 01, 02), Rol.Gerente));
+            AltaUsuario(new Usuario("Martín", "Rodríguez", "martinr89", "", EquipoPorId(3), new DateTime(2025, 01, 03), Rol.Empleado));
+            AltaUsuario(new Usuario("Sofía", "Fernández", "sofiaf123", "", EquipoPorId(4), new DateTime(2025, 01, 04), Rol.Empleado));
+            AltaUsuario(new Usuario("Diego", "Perez", "diegopz88", "", EquipoPorId(1), new DateTime(2025, 01, 05), Rol.Empleado));
+            AltaUsuario(new Usuario("Valentina", "Lopez", "valenlopez", "", EquipoPorId(2), new DateTime(2025, 01, 06), Rol.Empleado));
+            AltaUsuario(new Usuario("Nicolás", "Silva", "nicosilva9", "", EquipoPorId(3), new DateTime(2025, 01, 07), Rol.Empleado));
+            AltaUsuario(new Usuario("Camila", "Torres", "camitorres", "", EquipoPorId(4), new DateTime(2025, 01, 08), Rol.Empleado));
+            AltaUsuario(new Usuario("Agustín", "Ramírez", "agusrami25", "", EquipoPorId(1), new DateTime(2025, 01, 09), Rol.Empleado));
+            AltaUsuario(new Usuario("Florencia", "Martínez", "flormartz", "", EquipoPorId(2), new DateTime(2025, 01, 10), Rol.Empleado));
+            AltaUsuario(new Usuario("Tomás", "Sanchez", "tomsan123", "", EquipoPorId(3), new DateTime(2025, 01, 11), Rol.Empleado));
+            AltaUsuario(new Usuario("Carolina", "Vega", "carovega1", "", EquipoPorId(4), new DateTime(2025, 01, 12), Rol.Empleado));
+            AltaUsuario(new Usuario("Federico", "Cruz", "fedcruz88", "", EquipoPorId(1), new DateTime(2025, 01, 13), Rol.Empleado));
+            AltaUsuario(new Usuario("Julieta", "Morales", "juliemor25", "", EquipoPorId(2), new DateTime(2025, 01, 14), Rol.Empleado));
+            AltaUsuario(new Usuario("Matías", "Herrera", "matiherr9", "", EquipoPorId(3), new DateTime(2025, 01, 15), Rol.Empleado));
+            AltaUsuario(new Usuario("Antonella", "Suarez", "antosuarez", "", EquipoPorId(4), new DateTime(2025, 01, 16), Rol.Empleado));
+            AltaUsuario(new Usuario("Sebastián", "Navarro", "sebnavarro", "", EquipoPorId(1), new DateTime(2025, 01, 17), Rol.Empleado));
+            AltaUsuario(new Usuario("Paula", "Castro", "paulacast", "", EquipoPorId(2), new DateTime(2025, 01, 18), Rol.Empleado));
+            AltaUsuario(new Usuario("Bruno", "Molina", "brunomol88", "", EquipoPorId(3), new DateTime(2025, 01, 19), Rol.Empleado));
+            AltaUsuario(new Usuario("Milagros", "Domínguez", "miladom25", "", EquipoPorId(4), new DateTime(2025, 01, 20), Rol.Empleado));
+            AltaUsuario(new Usuario("Gonzalo", "Rios", "gonrios123", "", EquipoPorId(1), new DateTime(2025, 01, 21), Rol.Empleado));
+            AltaUsuario(new Usuario("Rocío", "Acosta", "rocioaco88", "", EquipoPorId(2), new DateTime(2025, 01, 22), Rol.Empleado));
 
 
 
@@ -252,6 +256,18 @@ namespace Dominio
             
             _gastos.Add(unGasto);
         }
+        public Gasto BuscarGastoPorNombre(string nombre)
+        {
+            Gasto buscado = null;
+            int i = 0;
+            while (buscado == null && i < _gastos.Count)
+            {
+                if (_gastos[i].Nombre == nombre) buscado = _gastos[i];
+                i++;
+            }
+
+            return buscado;
+        }
 
 #endregion
 
@@ -267,25 +283,13 @@ namespace Dominio
         }
 
 
-        public Gasto BuscarGastoPorNombre(string nombre)
-        {
-            Gasto buscado = null;
-            int i = 0;
-            while (buscado == null && i < _gastos.Count)
-            {
-                if (_gastos[i].Nombre == nombre) buscado = _gastos[i];
-                i++;
-            }
-
-            return buscado;
-        }
 
 
 
         /// <summary>
         /// 
         /// Este Es un Metodo Para Realizar una Lista de todos los Pagos que Realizo un Usuario.
-        /// Primero se identifica al Usuario por su correo Electronico, Que para el sistema es Unico.
+        /// Primero se identifica al Usuario por su correo Electronico.
         /// Se recorre toda la lista de Pagos para identificar si el pago correspondiente es del Usuario seleccionado 
         /// Con cada Confirmacion se Agrega el Pago encontrado, a una nueva lista de Pagos.
         /// 
@@ -303,7 +307,7 @@ namespace Dominio
             {
                 if (p.PagoEsDeUsuario(elUsuario)) listado.Add(p);
             }
-
+            listado.Sort(); // Mayor a Menor DESC
             return listado;
         }
 
@@ -360,21 +364,50 @@ namespace Dominio
 
         #endregion
 
-        ////////////////////////////////////////////////
-        // IGNORAR
-        ////////////////////////////////////////////////
-        /*
-        public List<Gasto> ListarGastosMensual(int mes)
+        
+        public Usuario Login(string email, string pass)
         {
-            List<Gasto> listado = new List<Gasto>();
-
-            foreach (Pago p in _pagos)
+            Usuario buscado = null;
+            int x = 0;
+            while (buscado == null && x < _usuarios.Count) 
             {
-                if (p.EsDelMes(mes)) listado.Add(p.Gasto);
+
+                if (_usuarios[x].Email == email && _usuarios[x].Pass == pass) buscado = _usuarios[x];
+                x++;
             }
 
+            return buscado;
+        }
+        
+        public double TotalPagosMensual(Usuario u)
+        {
+            int mes = DateTime.Now.Month;
+            int year = DateTime.Now.Year;
+            double total = 0;
+            foreach (Pago p in PagosPorUsuario(u.Email))
+            {
+                if (p.EsDelMes(mes, year)) total += p.MontoTotal(); 
+            }
+
+            return total;
+        }
+
+
+
+        // METODO CAPAZ BORRO PARA NO ESTO ES SOLO POR CONTROL MIO
+
+        public List <Pago> PagosMensualPorUsuario(Usuario u)
+        {
+            int mes = DateTime.Now.Month;
+            int year = DateTime.Now.Year;
+            List<Pago> listado = new List<Pago>();
+
+            foreach (Pago p in PagosPorUsuario(u.Email))
+            {
+                if (p.EsDelMes(mes, year)) listado.Add(p);
+            }
+            listado.Sort();
             return listado;
         }
-        */
     }
 }

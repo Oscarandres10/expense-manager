@@ -1,0 +1,42 @@
+﻿
+@{
+    ViewData["Title"] = "Denegada";
+}
+<meta http-equiv="refresh" content="5; url=/Home/index" />
+<div class="alert alert-danger">"No esta autorizado."</div>
+
+<div class="alert alert-info">
+<p>Vamos a redirigir en <span id="segundos">5</span> segundos...</p>
+</div>
+
+
+
+
+
+<script>
+    // segundos que querés esperar
+    let tiempo = 5;
+
+    // mostrar el primer valor
+    const span = document.getElementById("segundos");
+    span.textContent = tiempo;
+
+    // contador 
+    function Contador() {
+        tiempo--;
+        span.textContent = tiempo;
+
+        if (tiempo <= 0) {
+            clearInterval(intervalo);
+            redirigir();
+        }
+    }
+
+    // Redirijo Pagina
+    function redirigir() {
+        window.location.href = '/Home/Index';
+    }
+
+    
+    var intervalo = setInterval(Contador, 1000);
+</script>

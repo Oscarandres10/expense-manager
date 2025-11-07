@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Principal;
 using System.Text;
 using System.Threading.Tasks;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -16,8 +17,9 @@ namespace Dominio
         private string _email;
         private Equipo _equipo;
         private DateTime _fecha;
+        private Rol _rol;
 
-        public Usuario(string nombre, string apellido, string contrasenia, string email, Equipo equipo, DateTime fecha)
+        public Usuario(string nombre, string apellido, string contrasenia, string email, Equipo equipo, DateTime fecha, Rol rol)
         {
             _nombre = nombre;
             _apellido = apellido;
@@ -25,33 +27,52 @@ namespace Dominio
             _email = email;
             _equipo = equipo;
             _fecha = fecha;
+            _rol = rol;
         }
 
         
         public string Nombre
         {
             get { return _nombre; }
+            set { _nombre = value; }
         }
 
         public string Apellido
         {
             get { return _apellido; }
+            set { _apellido = value; }
         }
 
-
+        public string Pass
+        {
+            get { return _contrasenia; }
+            set { _contrasenia = value; }
+        }
 
         public string Email
         { 
-            get { 
-                return _email; 
-            }
-            set { _email = value; }
+            get { return _email; }
+            set { _email = value; }     
         }
 
         public Equipo Equipo
         {
             get { return _equipo; }
+            set { _equipo = value; }
         }
+
+        public DateTime Fecha
+        {
+            get { return _fecha; }
+            set { _fecha = value; }
+        }
+
+        public Rol Rol 
+        { 
+            get { return _rol; }
+            set { _rol = value; } 
+        }
+
 
 
         public override string ToString()
