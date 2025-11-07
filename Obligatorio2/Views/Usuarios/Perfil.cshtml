@@ -15,3 +15,39 @@
 <p>Equipo: @Model.Equipo.Nombre</p>
 <p>Gastos del Mes: $@ViewBag.TotalPagos</p>
 
+
+<br />
+<br />
+@if (ViewBag.ListadoEquipo != null)
+{
+<h3>Mi Equipo: <strong>@Model.Equipo.Nombre</strong></h3>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+
+            <th>Email</th>
+            <th>Fecha Ingreso</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        @foreach (Usuario u in ViewBag.ListadoEquipo)
+        {
+            <tr>
+                <th>@u.Email</th>
+                <th>@u.Rol</th>
+                <th>@u.Nombre</th>
+                <th>@u.Apellido</th>
+
+                <th>@u.Email</th>
+                <th>@u.Fecha.ToShortDateString()</th>
+            </tr>
+        }
+            </tbody>
+</table>
+}

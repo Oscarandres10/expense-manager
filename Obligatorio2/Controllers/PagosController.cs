@@ -19,7 +19,7 @@ namespace Obligatorio2.Controllers
         }
 
         [HttpPost]
-        public IActionResult PagoNuevoUnico(string metodoDePago, string gastoNombre, string descripcion, double monto, int nroRecibo)
+        public IActionResult PagoNuevoUnico(string metodoDePago, string gastoNombre, string descripcion, double monto, DateTime? fecha, int nroRecibo)
         {
             ViewBag.ListadoGastos = miSistema.Gastos; // Tuve que agregar esta Viewbag aca para que no me de error Gastos en formulario
             
@@ -31,12 +31,16 @@ namespace Obligatorio2.Controllers
                 Usuario u = miSistema.BuscarUsuarioPorCorreo(HttpContext.Session.GetString("email"));
                 Gasto g = miSistema.BuscarGastoPorNombre(gastoNombre);
                 
-                DateTime fecha = DateTime.Now;
+                
+                if (!Enum.TryParse<MetodoDePago>(metodoDePago, true, out MetodoDePago mp)) throw new Exception("Metodo de Pago no Existe.."); 
                 if (u == null) throw new Exception("El Usuario seleccionado no existe en el Sistema.");
                 if (g == null) throw new Exception("El Gasto seleccionado no existe en el Sistema.");
-                if (!Enum.TryParse<MetodoDePago>(metodoDePago, true, out MetodoDePago mp)) throw new Exception("Metodo de Pago no Existe..");
-                
-                Pago elPago = new Unico(mp, g, u, descripcion, monto, fecha, nroRecibo);
+                if (monto <= 0) throw new Exception("El monto no puede ser menor que 0.");
+                if(!fecha.HasValue) throw new Exception("Debe ingresar una Fecha de Pago.");
+                if (nroRecibo <= 0) throw new Exception("El nro. Recibo debe ser valido.");
+
+                DateTime fechaPago = fecha.Value;
+                Pago elPago = new Unico(mp, g, u, descripcion, monto, fechaPago, nroRecibo);
                 miSistema.AltaPago(elPago);
                 ViewBag.Exito = "El Pago Unico Fue Realizado con Exito";
                 return View("PagoNuevo");
@@ -62,10 +66,12 @@ namespace Obligatorio2.Controllers
                 Usuario u = miSistema.BuscarUsuarioPorCorreo(HttpContext.Session.GetString("email"));
                 Gasto g = miSistema.BuscarGastoPorNombre(gastoNombre);
                 DateTime fecha = DateTime.Now;
-                
+
+                if (!Enum.TryParse<MetodoDePago>(metodoDePago, true, out MetodoDePago mp)) throw new Exception("Metodo de Pago no Existe..");
                 if (u == null) throw new Exception("El Usuario seleccionado no existe en el Sistema.");
                 if (g == null) throw new Exception("El Gasto seleccionado no existe en el Sistema.");
-                if (!Enum.TryParse<MetodoDePago>(metodoDePago, true, out MetodoDePago mp)) throw new Exception("Metodo de Pago no Existe..");
+                if (monto <= 0) throw new Exception("El monto no puede ser menor que 0.");
+                //if() throw new Exception("Fecha Desde ");
 
                 Pago elPago = new Recurrente(mp, g, u, descripcion, monto, fechaDesde, fechaHasta);
                 miSistema.AltaPago(elPago);

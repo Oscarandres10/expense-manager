@@ -46,10 +46,22 @@ namespace Obligatorio2.Controllers
 
         public IActionResult Perfil()
         {
-            if (HttpContext.Session.GetString("email") == null) return View("Denegada");
-            Usuario u = miSistema.BuscarUsuarioPorCorreo(HttpContext.Session.GetString("email"));
-            ViewBag.TotalPagos = miSistema.TotalPagosMensual(u);
-            return View(u);
+            if (HttpContext.Session.GetString("email") == null)
+            {
+                return View("Denegada");
+            }
+            else if (HttpContext.Session.GetString("rol") == "Empleado")
+            {
+                Usuario u = miSistema.BuscarUsuarioPorCorreo(HttpContext.Session.GetString("email"));
+                ViewBag.TotalPagos = miSistema.TotalPagosMensual(u);
+                return View(u);
+            } else
+            {
+                Usuario u = miSistema.BuscarUsuarioPorCorreo(HttpContext.Session.GetString("email"));
+                ViewBag.TotalPagos = miSistema.TotalPagosMensual(u);
+                ViewBag.ListadoEquipo = miSistema.UsuariosPorEquipo(u.Equipo.IdEquipo);
+                return View(u);
+            }
         }
 
     }
