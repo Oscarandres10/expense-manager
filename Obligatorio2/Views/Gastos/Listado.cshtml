@@ -6,7 +6,16 @@
 <h1>Listado</h1>
 
 
+@if(TempData["Error"] != null)
+{
+    <div id="mensajeEstado" class="ocultar alert alert-danger">@TempData["Error"]</div>
+}
+@if(TempData["Exito"] != null)
+{
+    <div id="mensajeEstado" class="ocultar alert alert-success">@TempData["Exito"]</div>
+}
 
+<br />
 <table class="table table-striped">
     <thead>
         <tr>

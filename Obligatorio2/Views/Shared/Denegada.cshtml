@@ -6,29 +6,25 @@
 <div class="alert alert-danger">"No esta autorizado."</div>
 
 <div class="alert alert-info">
-<p>Vamos a redirigir en <span id="segundos">5</span> segundos...</p>
+<p>Vamos a redirigir en <span id="segundos"></span> segundos...</p>
 </div>
 
-
-
-
-
 <script>
-    
-    let tiempo = 5;
-
-    const span = document.getElementById("segundos");
-    span.textContent = tiempo;
-
-    function Contador() {
-        tiempo--;
+    // cuando cargue la página
+    window.onload = function () {
+        var tiempo = 5;
+        var span = document.getElementById("segundos");
         span.textContent = tiempo;
 
-        if (tiempo <= 0) {
-            clearInterval(intervalo);
-            window.location.href = '/Home/Index';
-        }
-    }
+        var intervalo = setInterval(function () {
+            tiempo--;
+            span.textContent = tiempo;
 
-    let intervalo = setInterval(Contador, 1000);
+            if (tiempo <= 0) {
+                clearInterval(intervalo);
+                // opcional: forzar la redirección por JS también
+                // window.location.href = '/Home/Index';
+            }
+        }, 1000);
+    };
 </script>

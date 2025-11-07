@@ -116,6 +116,7 @@ namespace Dominio
             AltaGasto(new Gasto("Teléfono", "Recarga o factura de celular corporativo"));
             AltaGasto(new Gasto("Capacitación", "Cursos o talleres para empleados"));
             AltaGasto(new Gasto("Mantenimiento Vehículo", "Servicio técnico y reparaciones"));
+            AltaGasto(new Gasto("Mantenimiento Electrico", "Servicio técnico Electricista"));
 
         }
 
@@ -277,6 +278,27 @@ namespace Dominio
                 if (p.TienePago(g)) throw new Exception("El Gasto Tiene Pagos.");
             }
         }
+
+        public void EditoGasto(string nombreViejo, string nombre, string descripcion)
+        {
+            if (string.IsNullOrEmpty(nombreViejo)) throw new Exception("Nombre Original no puede ser Vacio");
+            if (string.IsNullOrEmpty(nombre)) throw new Exception("Nombre modificado no puede ser Vacio");
+            if (string.IsNullOrEmpty(descripcion)) throw new Exception("Descripcion modificada no puede ser Vacia");
+            Gasto gViejo = BuscarGastoPorNombre(nombreViejo);
+            if (gViejo == null) throw new Exception("El Gasto Viejo No Exite.");
+
+            if (gViejo.Nombre != nombre)
+            {
+                Gasto buscoGastoNuevo = BuscarGastoPorNombre(nombre);
+                if (buscoGastoNuevo != null) throw new Exception($"Ya exite el Gasto con el {nombre}. Intente Nuevamente");
+                
+            }
+                     
+            gViejo.Nombre = nombre;
+            gViejo.Descripcion = descripcion;
+            
+        }
+
 
         public void EliminarGasto(string nombre)
         {

@@ -1,0 +1,17 @@
+﻿@using Dominio;
+@model Gasto;
+@{
+    ViewData["Title"] = "Editar";
+}
+
+<h1>Editar</h1>
+
+
+<form method="post" action="/Gastos/editar">
+<input type="hidden" name="nombreViejo" value="@Model.Nombre" />
+<input name="nombre" type="text" value="@Model.Nombre"/>
+<input name="descripcion" type="text" value="@Model.Descripcion" />
+<input type="submit" value="Editar el Gasto"/>
+</form>
+
+
