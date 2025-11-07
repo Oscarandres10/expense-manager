@@ -23,14 +23,16 @@ namespace Obligatorio2
 
             app.UseRouting();
 
+            //Session para Login
+            app.UseSession();
+
             app.UseAuthorization();
 
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
 
-            //Session para Login
-            app.UseSession();
+            
             app.Run();
         }
     }

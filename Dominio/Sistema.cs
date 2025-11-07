@@ -284,6 +284,7 @@ namespace Dominio
             if (string.IsNullOrEmpty(nombreViejo)) throw new Exception("Nombre Original no puede ser Vacio");
             if (string.IsNullOrEmpty(nombre)) throw new Exception("Nombre modificado no puede ser Vacio");
             if (string.IsNullOrEmpty(descripcion)) throw new Exception("Descripcion modificada no puede ser Vacia");
+            
             Gasto gViejo = BuscarGastoPorNombre(nombreViejo);
             if (gViejo == null) throw new Exception("El Gasto Viejo No Exite.");
 

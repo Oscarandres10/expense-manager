@@ -78,7 +78,7 @@ namespace Obligatorio2.Controllers
             catch (Exception ex)
             {
                 ViewBag.Error = ex.Message;
-                return View("");
+                return RedirectToAction("Listado");
             }
         }
 
