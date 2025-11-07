@@ -40,5 +40,11 @@ namespace Dominio
             if (string.IsNullOrEmpty(_nombre)) throw new Exception("Nombre no puede ser vacio.");
             if (string.IsNullOrEmpty(_descripcion)) throw new Exception("Descripcion no puede ser vacio.");
         }
+
+
+        public override bool Equals(object? obj)
+        {
+            return obj is Gasto gasto && _nombre == gasto.Nombre;
+        }
     }
 }

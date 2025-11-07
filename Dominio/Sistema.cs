@@ -7,6 +7,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Dominio
 {
@@ -269,7 +270,24 @@ namespace Dominio
             return buscado;
         }
 
-#endregion
+        public void GastoTienePagos(Gasto g)
+        {
+            foreach(Pago p in _pagos)
+            {
+                if (p.TienePago(g)) throw new Exception("El Gasto Tiene Pagos.");
+            }
+        }
+
+        public void EliminarGasto(string nombre)
+        {
+            if (string.IsNullOrEmpty(nombre)) throw new Exception("Nombre del Gasto no Puede ser vacio.");
+            Gasto elGasto = BuscarGastoPorNombre(nombre);
+            if (elGasto == null) throw new Exception("El Gasto seleccionado no Existe en el Sistema.");
+            GastoTienePagos(elGasto);
+            _gastos.Remove(elGasto);
+        }
+
+        #endregion
 
         #region METODOS DE PAGOS
 

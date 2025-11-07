@@ -1,0 +1,39 @@
+﻿@using Dominio
+@{
+    ViewData["Title"] = "Listado";
+}
+
+<h1>Listado</h1>
+
+
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripcion</th>
+            <th>Opciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (ViewBag.Listado.Count == 0)
+        {
+                <tr>
+                    <td colspan="3">No hay Gastos en el sistema.</td>
+                    
+                </tr>
+        }
+        else
+        {
+            @foreach (Gasto g in ViewBag.Listado)
+            {
+
+                <tr>
+                    <td>@g.Nombre</td>
+                    <td>@g.Descripcion</td>
+                    <td><a href="/Gastos/Editar?nombre=@g.Nombre">Editar</a> | <a href="/Gastos/borrar?nombre=@g.Nombre">Borrar</a></td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

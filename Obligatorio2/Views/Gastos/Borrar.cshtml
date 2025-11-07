@@ -1,0 +1,21 @@
+﻿@using Dominio;
+@model Gasto;
+@{
+    ViewData["Title"] = "Borrar";
+}
+
+<h1>Borrar Gasto</h1>
+<br />
+<br />
+<p>El Gasto seleccionado es:</p>
+<p>Nombre: @Model.Nombre</p>
+<p>Descripcion: @Model.Descripcion</p>
+<br />
+<br />
+<form class="" method="post" action="/Gastos/borrargasto">
+    <p>
+        <strong>Esta Seguro que quiere borrar el gasto?</strong>
+    </p>
+    <input type="hidden" name="nombre" value="@Model.Nombre" />
+    <input class="btn btn-primary" type="submit" value="Borrar Gasto"/>
+</form>

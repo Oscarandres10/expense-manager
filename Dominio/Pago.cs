@@ -103,5 +103,10 @@ namespace Dominio
         public abstract string TipoPago();
 
         public abstract string FechaDePago();
+
+        public bool TienePago(Gasto g)
+        {
+            return g.Equals(this.Gasto);
+        }
     }
 }

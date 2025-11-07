@@ -14,29 +14,21 @@
 
 
 <script>
-    // segundos que querés esperar
+    
     let tiempo = 5;
 
-    // mostrar el primer valor
     const span = document.getElementById("segundos");
     span.textContent = tiempo;
 
-    // contador 
     function Contador() {
         tiempo--;
         span.textContent = tiempo;
 
         if (tiempo <= 0) {
             clearInterval(intervalo);
-            redirigir();
+            window.location.href = '/Home/Index';
         }
     }
 
-    // Redirijo Pagina
-    function redirigir() {
-        window.location.href = '/Home/Index';
-    }
-
-    
-    var intervalo = setInterval(Contador, 1000);
+    let intervalo = setInterval(Contador, 1000);
 </script>
