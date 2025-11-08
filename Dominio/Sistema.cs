@@ -222,7 +222,7 @@ namespace Dominio
             {
                 if(uBuscado.Equipo.Equals(elEquipo) && !u.Equals(uBuscado)) listado.Add(uBuscado);  
             }
-
+            listado.Sort();
             return listado;
         }
 

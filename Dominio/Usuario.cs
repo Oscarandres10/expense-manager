@@ -9,7 +9,7 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Dominio
 {
-    public class Usuario : iValidable
+    public class Usuario : iValidable, IComparable<Usuario>
     {
         private string _nombre;
         private string _apellido;
@@ -85,6 +85,10 @@ namespace Dominio
             return obj is Usuario u && this._email == u._email;
         }
 
+        public int CompareTo(Usuario? other)
+        {
+            return this._email.CompareTo(other.Email);
+        }
 
         #region VALIDACIONES
         // VALIDACIONES
