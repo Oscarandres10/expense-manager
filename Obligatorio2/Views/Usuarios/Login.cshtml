@@ -10,16 +10,31 @@
     <div class="alert alert-danger">@ViewBag.Error</div>
 }
 <br />
-<p>LOGIN DE GERENTE</p>
-<br />
-<form action="/usuarios/login" method="post">
-    <input type="text" name="email" value="juaped@laempresa.com"/>
-    <br />
-        <input type="password" name="pass" value="juanpedro1"/>
-    <br />
-        <input type="submit" value="Login"/>
-</form>
-
+<table>
+    <tr>
+        <td>
+            <p>LOGIN DE GERENTE</p>
+            <br />
+            <form action="/usuarios/login" method="post">
+                <input type="text" name="email" value="juaped@laempresa.com"/>
+                <br />
+                    <input type="password" name="pass" value="juanpedro1"/>
+                <br />
+                    <input type="submit" value="Login"/>
+            </form>
+        </td><td>
+            <p>LOGIN DE GERENTE  Sin Pagos</p>
+            <br />
+            <form action="/usuarios/login" method="post">
+                <input type="text" name="email" value="oscrod@laempresa.com" />
+                <br />
+                <input type="password" name="pass" value="oscar123" />
+                <br />
+                <input type="submit" value="Login" />
+            </form>
+        </td>
+</tr>
+</table>
 <br />
 
 <p>LOGIN DE EMPLEADO</p>

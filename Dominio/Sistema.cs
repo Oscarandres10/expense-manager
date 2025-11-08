@@ -76,26 +76,26 @@ namespace Dominio
             AltaUsuario(new Usuario("Juan", "Pedro", "juanpedro1", "", EquipoPorId(1), new DateTime(2025, 01, 01), Rol.Gerente));
             AltaUsuario(new Usuario("Lucía", "Gomez", "lucia2025", "", EquipoPorId(2), new DateTime(2025, 01, 02), Rol.Gerente));
             AltaUsuario(new Usuario("Martín", "Rodríguez", "martinr89", "", EquipoPorId(3), new DateTime(2025, 01, 03), Rol.Empleado));
-            AltaUsuario(new Usuario("Sofía", "Fernández", "sofiaf123", "", EquipoPorId(4), new DateTime(2025, 01, 04), Rol.Empleado));
+            AltaUsuario(new Usuario("Sofía", "Fernández", "sofiaf123", "", EquipoPorId(4), new DateTime(2025, 02, 04), Rol.Empleado));
             AltaUsuario(new Usuario("Diego", "Perez", "diegopz88", "", EquipoPorId(1), new DateTime(2025, 01, 05), Rol.Empleado));
             AltaUsuario(new Usuario("Valentina", "Lopez", "valenlopez", "", EquipoPorId(2), new DateTime(2025, 01, 06), Rol.Empleado));
-            AltaUsuario(new Usuario("Nicolás", "Silva", "nicosilva9", "", EquipoPorId(3), new DateTime(2025, 01, 07), Rol.Empleado));
+            AltaUsuario(new Usuario("Nicolás", "Silva", "nicosilva9", "", EquipoPorId(3), new DateTime(2025, 03, 07), Rol.Empleado));
             AltaUsuario(new Usuario("Camila", "Torres", "camitorres", "", EquipoPorId(4), new DateTime(2025, 01, 08), Rol.Empleado));
-            AltaUsuario(new Usuario("Agustín", "Ramírez", "agusrami25", "", EquipoPorId(1), new DateTime(2025, 01, 09), Rol.Empleado));
-            AltaUsuario(new Usuario("Florencia", "Martínez", "flormartz", "", EquipoPorId(2), new DateTime(2025, 01, 10), Rol.Empleado));
-            AltaUsuario(new Usuario("Tomás", "Sanchez", "tomsan123", "", EquipoPorId(3), new DateTime(2025, 01, 11), Rol.Empleado));
-            AltaUsuario(new Usuario("Carolina", "Vega", "carovega1", "", EquipoPorId(4), new DateTime(2025, 01, 12), Rol.Empleado));
-            AltaUsuario(new Usuario("Federico", "Cruz", "fedcruz88", "", EquipoPorId(1), new DateTime(2025, 01, 13), Rol.Empleado));
-            AltaUsuario(new Usuario("Julieta", "Morales", "juliemor25", "", EquipoPorId(2), new DateTime(2025, 01, 14), Rol.Empleado));
-            AltaUsuario(new Usuario("Matías", "Herrera", "matiherr9", "", EquipoPorId(3), new DateTime(2025, 01, 15), Rol.Empleado));
+            AltaUsuario(new Usuario("Agustín", "Ramírez", "agusrami25", "", EquipoPorId(1), new DateTime(2025, 04, 09), Rol.Empleado));
+            AltaUsuario(new Usuario("Florencia", "Martínez", "flormartz", "", EquipoPorId(2), new DateTime(2024, 01, 10), Rol.Empleado));
+            AltaUsuario(new Usuario("Tomás", "Sanchez", "tomsan123", "", EquipoPorId(3), new DateTime(2023, 01, 11), Rol.Empleado));
+            AltaUsuario(new Usuario("Carolina", "Vega", "carovega1", "", EquipoPorId(4), new DateTime(2025, 02, 12), Rol.Empleado));
+            AltaUsuario(new Usuario("Federico", "Cruz", "fedcruz88", "", EquipoPorId(1), new DateTime(2023, 01, 13), Rol.Empleado));
+            AltaUsuario(new Usuario("Julieta", "Morales", "juliemor25", "", EquipoPorId(2), new DateTime(2025, 08, 14), Rol.Empleado));
+            AltaUsuario(new Usuario("Matías", "Herrera", "matiherr9", "", EquipoPorId(3), new DateTime(2022, 01, 15), Rol.Empleado));
             AltaUsuario(new Usuario("Antonella", "Suarez", "antosuarez", "", EquipoPorId(4), new DateTime(2025, 01, 16), Rol.Empleado));
-            AltaUsuario(new Usuario("Sebastián", "Navarro", "sebnavarro", "", EquipoPorId(1), new DateTime(2025, 01, 17), Rol.Empleado));
-            AltaUsuario(new Usuario("Paula", "Castro", "paulacast", "", EquipoPorId(2), new DateTime(2025, 01, 18), Rol.Empleado));
-            AltaUsuario(new Usuario("Bruno", "Molina", "brunomol88", "", EquipoPorId(3), new DateTime(2025, 01, 19), Rol.Empleado));
+            AltaUsuario(new Usuario("Sebastián", "Navarro", "sebnavarro", "", EquipoPorId(1), new DateTime(2025, 07, 17), Rol.Empleado));
+            AltaUsuario(new Usuario("Paula", "Castro", "paulacast", "", EquipoPorId(2), new DateTime(2024, 01, 18), Rol.Empleado));
+            AltaUsuario(new Usuario("Bruno", "Molina", "brunomol88", "", EquipoPorId(3), new DateTime(2024, 01, 19), Rol.Empleado));
             AltaUsuario(new Usuario("Milagros", "Domínguez", "miladom25", "", EquipoPorId(4), new DateTime(2025, 01, 20), Rol.Empleado));
-            AltaUsuario(new Usuario("Gonzalo", "Rios", "gonrios123", "", EquipoPorId(1), new DateTime(2025, 01, 21), Rol.Empleado));
-            AltaUsuario(new Usuario("Rocío", "Acosta", "rocioaco88", "", EquipoPorId(2), new DateTime(2025, 01, 22), Rol.Empleado));
-
+            AltaUsuario(new Usuario("Gonzalo", "Rios", "gonrios123", "", EquipoPorId(1), new DateTime(2022, 10, 21), Rol.Empleado));
+            AltaUsuario(new Usuario("Rocío", "Acosta", "rocioaco88", "", EquipoPorId(2), new DateTime(2023, 01, 22), Rol.Empleado));
+            AltaUsuario(new Usuario("Oscar", "Rodriguez", "oscar123", "", EquipoPorId(4), new DateTime(2024, 01, 22), Rol.Gerente));
 
 
 
@@ -106,7 +106,9 @@ namespace Dominio
 
         public void PrecargaDeGastos()
         {
+            AltaGasto(new Gasto("Barometrica", "Servicio de pozo septico"));
             AltaGasto(new Gasto("Combustible", "Nafta para Auto"));
+            AltaGasto(new Gasto("Limpieza", "Servicio de limpieza"));
             AltaGasto(new Gasto("Almuerzo", "Comida durante jornada laboral"));
             AltaGasto(new Gasto("Estacionamiento", "Pago de estacionamiento diario"));
             AltaGasto(new Gasto("Peaje", "Costo de peajes en ruta"));

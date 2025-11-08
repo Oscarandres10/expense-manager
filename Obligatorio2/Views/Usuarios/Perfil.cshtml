@@ -25,11 +25,9 @@
 <table class="table table-striped">
     <thead>
         <tr>
-            <th>Email</th>
             <th>Rol</th>
             <th>Nombre</th>
             <th>Apellido</th>
-
             <th>Email</th>
             <th>Fecha Ingreso</th>
         </tr>
@@ -39,11 +37,9 @@
         @foreach (Usuario u in ViewBag.ListadoEquipo)
         {
             <tr>
-                <th>@u.Email</th>
                 <th>@u.Rol</th>
                 <th>@u.Nombre</th>
                 <th>@u.Apellido</th>
-
                 <th>@u.Email</th>
                 <th>@u.Fecha.ToShortDateString()</th>
             </tr>
