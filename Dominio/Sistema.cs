@@ -212,15 +212,15 @@ namespace Dominio
             return buscado;
         }
 
-        public List<Usuario> UsuariosPorEquipo(int id)
+        public List<Usuario> UsuariosPorEquipo(Usuario u)
         {
-            Equipo elEquipo = EquipoPorId(id);
+            Equipo elEquipo = EquipoPorId(u.Equipo.IdEquipo);
             if (elEquipo == null) throw new Exception("El Equipo no existe.");
 
             List<Usuario> listado = new List<Usuario>();
-            foreach(Usuario u in _usuarios)
+            foreach(Usuario uBuscado in _usuarios)
             {
-                if(u.Equipo.Equals(elEquipo)) listado.Add(u);  
+                if(uBuscado.Equipo.Equals(elEquipo) && !u.Equals(uBuscado)) listado.Add(uBuscado);  
             }
 
             return listado;
