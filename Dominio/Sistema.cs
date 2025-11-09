@@ -1,4 +1,5 @@
-﻿using Microsoft.VisualBasic;
+﻿using Dominio.Ordenadores;
+using Microsoft.VisualBasic;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -75,7 +76,7 @@ namespace Dominio
 
             AltaUsuario(new Usuario("Juan", "Pedro", "juanpedro1", "", EquipoPorId(1), new DateTime(2025, 01, 01), Rol.Gerente));
             AltaUsuario(new Usuario("Lucía", "Gomez", "lucia2025", "", EquipoPorId(2), new DateTime(2025, 01, 02), Rol.Gerente));
-            AltaUsuario(new Usuario("Martín", "Rodríguez", "martinr89", "", EquipoPorId(3), new DateTime(2025, 01, 03), Rol.Empleado));
+            AltaUsuario(new Usuario("Martín", "Rodríguez", "martinr89", "", EquipoPorId(3), new DateTime(2025, 01, 03), Rol.Gerente));
             AltaUsuario(new Usuario("Sofía", "Fernández", "sofiaf123", "", EquipoPorId(4), new DateTime(2025, 02, 04), Rol.Empleado));
             AltaUsuario(new Usuario("Diego", "Perez", "diegopz88", "", EquipoPorId(1), new DateTime(2025, 01, 05), Rol.Empleado));
             AltaUsuario(new Usuario("Valentina", "Lopez", "valenlopez", "", EquipoPorId(2), new DateTime(2025, 01, 06), Rol.Empleado));
@@ -326,9 +327,6 @@ namespace Dominio
         }
 
 
-
-
-
         /// <summary>
         /// 
         /// Este Es un Metodo Para Realizar una Lista de todos los Pagos que Realizo un Usuario.
@@ -353,6 +351,48 @@ namespace Dominio
             listado.Sort(); // Mayor a Menor DESC
             return listado;
         }
+        public List <Pago> PagosMensualPorUsuario(Usuario u)
+        {
+            int mes = DateTime.Now.Month;
+            int year = DateTime.Now.Year;
+            List<Pago> listado = new List<Pago>();
+
+            foreach (Pago p in PagosPorUsuario(u.Email))
+            {
+                if (p.EsDelMes(mes, year)) listado.Add(p);
+            }
+            listado.Sort();
+            return listado;
+        }
+        public double TotalPagosMensual(Usuario u)
+        {
+            int mes = DateTime.Now.Month;
+            int year = DateTime.Now.Year;
+            double total = 0;
+            foreach (Pago p in PagosPorUsuario(u.Email))
+            {
+                if (p.EsDelMes(mes, year)) total += p.MontoTotal(); 
+            }
+
+            return total;
+        }
+
+        public List<Pago> PagosMensualPorEquipo(Usuario u, int mes, int year)
+        {
+            if (u == null) throw new Exception("Usuario no puede ser nulo.");
+            
+            List<Pago> listadoPagos = new List<Pago>();
+            
+            foreach(Pago p in _pagos)
+            {
+                
+                if (p.Usuario.Equipo.Equals(u.Equipo) && p.EsDelMes(mes, year)) listadoPagos.Add(p);
+
+            }
+            listadoPagos.Sort();
+            return listadoPagos;
+        }
+
 
         #endregion
 
@@ -405,9 +445,6 @@ namespace Dominio
             return reducida;
         }
 
-        #endregion
-
-        
         public Usuario Login(string email, string pass)
         {
             Usuario buscado = null;
@@ -422,35 +459,7 @@ namespace Dominio
             return buscado;
         }
         
-        public double TotalPagosMensual(Usuario u)
-        {
-            int mes = DateTime.Now.Month;
-            int year = DateTime.Now.Year;
-            double total = 0;
-            foreach (Pago p in PagosPorUsuario(u.Email))
-            {
-                if (p.EsDelMes(mes, year)) total += p.MontoTotal(); 
-            }
+        #endregion
 
-            return total;
-        }
-
-
-
-        // METODO CAPAZ BORRO PARA NO ESTO ES SOLO POR CONTROL MIO
-
-        public List <Pago> PagosMensualPorUsuario(Usuario u)
-        {
-            int mes = DateTime.Now.Month;
-            int year = DateTime.Now.Year;
-            List<Pago> listado = new List<Pago>();
-
-            foreach (Pago p in PagosPorUsuario(u.Email))
-            {
-                if (p.EsDelMes(mes, year)) listado.Add(p);
-            }
-            listado.Sort();
-            return listado;
-        }
     }
 }

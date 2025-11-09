@@ -73,7 +73,7 @@ namespace Dominio
 
         public override string FechaDePago()
         {
-            return _fecha.ToShortDateString();
+            return _fecha.ToString("dd/MM/yyyy");
         }
     }
 }

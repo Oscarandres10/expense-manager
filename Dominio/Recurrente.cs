@@ -91,14 +91,17 @@ namespace Dominio
         {
 
             DateTime esteMes = new DateTime(year, mes, 1);
+            DateTime esteMesFinal = esteMes.AddMonths(1).AddDays(-1);
 
             if (_fechaHasta == null)
             {
-                return _fechaDesde <= esteMes;
+                // Intento revisar fecha con el final del mes, porque me daba problemas con el inicio del mes.
+                return _fechaDesde <= esteMesFinal;
             }
             else
             {
-                return _fechaDesde <= esteMes && _fechaHasta >= esteMes;
+                   // Ago aca tambien lo mismo para la fecha desde oer para el hasto controlo si con el comienzo del mes.
+                return _fechaDesde <= esteMesFinal && _fechaHasta >= esteMes;
             }
         }
 
@@ -110,7 +113,7 @@ namespace Dominio
 
         public override string FechaDePago()
         {
-            return _fechaDesde.ToShortDateString();
+            return _fechaDesde.ToString("dd/MM/yyyy");
         }
     }
 }

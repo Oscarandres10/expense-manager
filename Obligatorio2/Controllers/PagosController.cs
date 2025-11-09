@@ -1,4 +1,5 @@
-﻿using Dominio;
+﻿using AspNetCoreGeneratedDocument;
+using Dominio;
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.CodeAnalysis.Options;
@@ -101,6 +102,34 @@ namespace Obligatorio2.Controllers
 
             // Viewbag solo mia para testing Y probar y comprobar talvez Elimino
             ViewBag.ListadoMensual = miSistema.PagosMensualPorUsuario(u);
+            return View();
+        }
+
+        [HttpGet]
+        public IActionResult ListadoEquipo()
+        {
+            if (HttpContext.Session.GetString("rol") != "Gerente") return View("Denegada");
+
+            Usuario u = miSistema.BuscarUsuarioPorCorreo(HttpContext.Session.GetString("email"));
+
+            int mes = DateTime.Now.Month;
+            int anio = DateTime.Now.Year;
+            ViewBag.Mes = mes;
+            ViewBag.Anio = anio;
+            ViewBag.Listado = miSistema.PagosMensualPorEquipo(u, mes, anio);
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult ListadoEquipo(int mes, int anio)
+        {
+            if (HttpContext.Session.GetString("rol") != "Gerente") return View("Denegada");
+
+            Usuario u = miSistema.BuscarUsuarioPorCorreo(HttpContext.Session.GetString("email"));
+
+            ViewBag.Mes = mes;
+            ViewBag.Anio = anio;
+            ViewBag.Listado = miSistema.PagosMensualPorEquipo(u, mes, anio);
             return View();
         }
     }
