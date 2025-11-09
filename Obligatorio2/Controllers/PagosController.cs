@@ -116,7 +116,7 @@ namespace Obligatorio2.Controllers
             int anio = DateTime.Now.Year;
             ViewBag.Mes = mes;
             ViewBag.Anio = anio;
-            ViewBag.Listado = miSistema.PagosMensualPorEquipo(u, mes, anio);
+            ViewBag.ListadoEquipo = miSistema.PagosMensualPorEquipo(u, mes, anio);
             return View();
         }
 
@@ -129,7 +129,8 @@ namespace Obligatorio2.Controllers
 
             ViewBag.Mes = mes;
             ViewBag.Anio = anio;
-            ViewBag.Listado = miSistema.PagosMensualPorEquipo(u, mes, anio);
+            ViewBag.ListadoEquipo = miSistema.PagosMensualPorEquipo(u, mes, anio);
+
             return View();
         }
     }

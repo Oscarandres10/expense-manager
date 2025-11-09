@@ -10,7 +10,7 @@
 <p>Email: @Model.Email</p>
 <p>Nombre: @Model.Nombre</p>
 <p>Apellido: @Model.Apellido</p>
-<p>Fecha de Ingreso: @Model.Fecha.ToShortDateString()</p>
+<p>Fecha de Ingreso: @Model.Fecha.ToString("dd/MM/yyyy")</p>
 <p>Rol: @Model.Rol.ToString()</p>
 <p>Equipo: @Model.Equipo.Nombre</p>
 <p>Gastos del Mes: $@ViewBag.TotalPagos</p>
@@ -41,7 +41,7 @@
                 <th>@u.Nombre</th>
                 <th>@u.Apellido</th>
                 <th>@u.Email</th>
-                <th>@u.Fecha.ToShortDateString()</th>
+                <th>@u.Fecha.ToString("dd/MM/yyyy")</th>
             </tr>
         }
             </tbody>

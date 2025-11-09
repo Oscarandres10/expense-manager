@@ -14,7 +14,7 @@
 
             <div class="d-flex align-items-center">
                 <label for="txtMes" class="me-1">Mes:</label>
-                <input id="txtMes" type="number" name="mes" value="@ViewBag.Mes"
+                <input id="txtMes" type="number" name="mes" value="@ViewBag.Mes" min="1" max="12"
                        class="form-control form-control-sm" style="width: 110px;">
             </div>
 
@@ -31,7 +31,7 @@
 
 <br />
 <br />
-@if (ViewBag.Listado.Count == 0)
+@if (ViewBag.ListadoEquipo.Count == 0)
 {
     <table class="table table-striped">
         <tr>
@@ -51,9 +51,9 @@ else
             <td>Monto</td>
         </tr>
 
-        @foreach (Pago p in ViewBag.Listado)
+        @foreach (Pago p in ViewBag.ListadoEquipo)
         {
-            //mp, g, u, descripcion, monto, fecha, nroRecibo
+            
             <tr>
                 <td>@p.Usuario.Email</td>
                 <td>@p.TipoPago()</td>

@@ -97,7 +97,7 @@ namespace Dominio
 
         public int CompareTo(Pago? other)
         {
-            return this.MontoTotal().CompareTo(other.MontoTotal());
+            return this.MontoTotal().CompareTo(other.MontoTotal()) * -1;
         }
 
         public abstract string TipoPago();
