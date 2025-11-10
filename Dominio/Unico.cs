@@ -29,6 +29,13 @@ namespace Dominio
             set { _nroRecibo = value; }
         }
 
+
+        public override string CantidadCuotasRestantes()
+        {
+            return "";
+        }
+
+
         public override double MontoTotal()
         {
             double total = _monto;
@@ -44,10 +51,6 @@ namespace Dominio
         }
 
 
-        public override string CantidadCuotasRestantes()
-        {
-            return "";
-        }
 
 
         public override void Validar()

@@ -104,7 +104,6 @@ namespace Dominio
 
         }
 
-
         public void PrecargaDeGastos()
         {
             AltaGasto(new Gasto("Barometrica", "Servicio de pozo septico"));
