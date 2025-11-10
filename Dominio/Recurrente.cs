@@ -39,9 +39,9 @@ namespace Dominio
 
         public int MesesEntre(DateTime inicio, DateTime fin)
         {
-            int m = (fin.Year - inicio.Year) * 12 + (fin.Month - inicio.Month);
+            int totalMeses = (fin.Year - inicio.Year) * 12 + (fin.Month - inicio.Month);
             
-            return m; // Aca tenia duda si sumarle 1  para considerar el mes actual o no. Si considerarlo no pagado o pagado.
+            return totalMeses; // Aca tenia duda si sumarle 1  para considerar el mes actual o no. Si considerarlo no pagado o pagado.
         }
 
         public override double MontoTotal()

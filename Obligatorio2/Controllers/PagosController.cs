@@ -1,5 +1,4 @@
-﻿using AspNetCoreGeneratedDocument;
-using Dominio;
+﻿using Dominio;
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.CodeAnalysis.Options;
@@ -56,7 +55,7 @@ namespace Obligatorio2.Controllers
 
 
         [HttpPost]
-        public IActionResult PagoNuevoRecurrente(string tipo, string metodoDePago, string gastoNombre, string descripcion, double monto, DateTime fechaDesde, DateTime? fechaHasta)
+        public IActionResult PagoNuevoRecurrente(string metodoDePago, string gastoNombre, string descripcion, double monto, DateTime fechaDesde, DateTime? fechaHasta)
         {
             if (HttpContext.Session.GetString("rol") == null) return View("Denegada");
             
@@ -64,8 +63,7 @@ namespace Obligatorio2.Controllers
             {
                 Usuario u = miSistema.BuscarUsuarioPorCorreo(HttpContext.Session.GetString("email"));
                 Gasto g = miSistema.BuscarGastoPorNombre(gastoNombre);
-                DateTime fecha = DateTime.Now;
-
+                
                 if (!Enum.TryParse<MetodoDePago>(metodoDePago, true, out MetodoDePago mp)) throw new Exception("Metodo de Pago no Existe..");
                 if (u == null) throw new Exception("El Usuario seleccionado no existe en el Sistema.");
                 if (g == null) throw new Exception("El Gasto seleccionado no existe en el Sistema.");

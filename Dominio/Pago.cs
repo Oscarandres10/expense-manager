@@ -70,6 +70,7 @@ namespace Dominio
 
         public bool PagoEsDeUsuario(Usuario elUsuario)
         {
+            if (elUsuario == null) throw new Exception("El Usuario no puede ser nulo.");
             return _usuario == elUsuario;
         }
 

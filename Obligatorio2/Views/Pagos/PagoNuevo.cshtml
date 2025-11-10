@@ -17,8 +17,8 @@
 }
 <br />
 
-    
-        <select id="tipo" name="tipo" onchange="Eleccion()">
+
+        <select id="tipo" name="tipo" onchange="TipoPago()">
             <option value="0">Elegir tipo:</option>
             <option value="1">Unico</option>
             <option value="2">Recurrente</option>
@@ -31,7 +31,7 @@
 <div id="MostrarUnico" style="display:none;">
 <form action="/Pagos/pagonuevounico" method="post">    
         <label for="metodo">Metodo de Pago:</label>
-        <select id="metodo" name="MetodoDePago">
+        <select id="metodo" name="metodoDePago">
             @foreach (MetodoDePago mp in Enum.GetValues(typeof(MetodoDePago)))
             {
                 <option value="@mp">@mp</option>
@@ -45,17 +45,17 @@
             }
         </select>
         <label for="descripcion">Descripcion:</label>
-        <input id="descripcion" type="text" name="Descripcion" />
+        <input id="descripcion" type="text" name="descripcion" />
         <br />
         <label for="total">Monto a Pagar:</label>
-        <input id="total" type="text" name="Monto" />
+        <input id="total" type="text" name="monto" />
         <br />
         
         <label for="fecha">Fecha:</label>
         <input id="fecha" type="date" name="Fecha" />
         <br />
-        <label for="nrorecibo">Nro. Recibo</label>
-        <input id="nrorecibo" type="number" name="NroRecibo" />
+        <label for="nroRecibo">Nro. Recibo</label>
+        <input id="nroRecibo" type="number" name="nroRecibo" />
         <br />
         <input class="btn btn-primary" type="submit" value="Ingresar Pago" />
         </form>
@@ -71,8 +71,8 @@
                 <option value="@mp">@mp</option>
             }
         </select>
-        <label for="gasto">Elegir Gasto:</label>
-        <select id="gasto" name="gastoNombre">
+        <label for="gastoRec">Elegir Gasto:</label>
+        <select id="gastoRec" name="gastoNombre">
             @foreach (Gasto g in ViewBag.ListadoGastos)
             {
                 <option value="@g.Nombre.ToString()">@g.Nombre</option>
@@ -88,7 +88,7 @@
         <input id="fechaDesde" type="date" name="FechaDesde" />
         <br />
         <label for="fechaHasta">Fecha Hasta: <span class="text-info">Solo si tiene fin.</span></label>
-        <input id="fechaHastas" type="date" name="Fechahasta" />
+        <input id="fechaHasta" type="date" name="fechaHasta" />
         <br />
         <input class="btn btn-primary" type="submit" value="Ingresar Pago" />
     </form>
@@ -100,7 +100,7 @@
 
 <script>
     
-    function Eleccion() {
+    function TipoPago() {
         let tipo = document.getElementById("tipo").value;
         let mostrarUnico = document.getElementById("MostrarUnico");
         let mostrarRecurrente = document.getElementById("MostrarRecurrente");
@@ -114,7 +114,7 @@
             mostrarRecurrente.style.display = "none";
         } else if(tipo === "2") {
             mostrarUnico.style.display = "none";
-            MostrarRecurrente.style.display = "block";
+            mostrarRecurrente.style.display = "block";
         }
         
     }

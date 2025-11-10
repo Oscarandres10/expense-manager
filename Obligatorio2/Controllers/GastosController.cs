@@ -1,7 +1,5 @@
 ﻿using Dominio;
-
 using Microsoft.AspNetCore.Mvc;
-using System.Linq.Expressions;
 
 namespace Obligatorio2.Controllers
 {
@@ -35,7 +33,7 @@ namespace Obligatorio2.Controllers
             catch(Exception ex)
             {
                 TempData["Error"] = ex.Message;
-                return RedirectToAction("Listado"); ;
+                return RedirectToAction("Listado");
             }
         }
 
@@ -80,7 +78,7 @@ namespace Obligatorio2.Controllers
             }
             catch (Exception ex)
             {
-                ViewBag.Error = ex.Message;
+                TempData["Error"] = ex.Message;
                 return RedirectToAction("Listado");
             }
         }

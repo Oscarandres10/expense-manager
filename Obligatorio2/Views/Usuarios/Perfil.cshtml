@@ -37,11 +37,11 @@
         @foreach (Usuario u in ViewBag.ListadoEquipo)
         {
             <tr>
-                <th>@u.Rol</th>
-                <th>@u.Nombre</th>
-                <th>@u.Apellido</th>
-                <th>@u.Email</th>
-                <th>@u.Fecha.ToString("dd/MM/yyyy")</th>
+                <td>@u.Rol</td>
+                <td>@u.Nombre</td>
+                <td>@u.Apellido</td>
+                <td>@u.Email</td>
+                <td>@u.Fecha.ToString("dd/MM/yyyy")</td>
             </tr>
         }
             </tbody>
