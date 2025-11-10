@@ -7,13 +7,13 @@
 <h1>PagoNuevo</h1>
 <br />
 
-@if (ViewBag.Error != null)
+@if (TempData["Error"] != null)
 {
-    <div class="alert alert-danger">@ViewBag.Error</div>
+    <div class="alert alert-danger">@TempData["Error"]</div>
 }
-@if (ViewBag.Exito != null)
+@if (TempData["Exito"] != null)
 {
-    <div class="alert alert-success">@ViewBag.Exito</div>
+    <div class="alert alert-success">@TempData["Exito"]</div>
 }
 <br />
 

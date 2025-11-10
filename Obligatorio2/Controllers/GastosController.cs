@@ -12,6 +12,7 @@ namespace Obligatorio2.Controllers
         public IActionResult Listado()
         {
             if (HttpContext.Session.GetString("rol") != "Gerente") return View("Denegada");
+            
             ViewBag.Listado = miSistema.Gastos;
             return View();
         }
@@ -42,6 +43,7 @@ namespace Obligatorio2.Controllers
         public IActionResult Editar(string nombreViejo, string nombre, string descripcion)
         {
             if (HttpContext.Session.GetString("rol") != "Gerente") return View("Denegada");
+            
             try
             {
                 if (string.IsNullOrEmpty(nombreViejo)) throw new Exception("Nombre del Gasto a Modificar no Puede ser vacio.");
@@ -67,6 +69,7 @@ namespace Obligatorio2.Controllers
         public IActionResult Borrar(string nombre)
         {
             if (HttpContext.Session.GetString("rol") != "Gerente") return View("Denegada");
+            
             try
             {
                 if (string.IsNullOrEmpty(nombre)) throw new Exception("Nombre del Gasto no Puede ser vacio.");
@@ -86,6 +89,7 @@ namespace Obligatorio2.Controllers
         public IActionResult BorrarGasto(string nombre)
         {
             if (HttpContext.Session.GetString("rol") != "Gerente") return View("Denegada");
+            
             try
             {
                 if (string.IsNullOrEmpty(nombre)) throw new Exception("Nombre del Gasto no Puede ser vacio.");

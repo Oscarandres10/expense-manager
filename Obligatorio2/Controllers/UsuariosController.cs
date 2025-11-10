@@ -20,6 +20,7 @@ namespace Obligatorio2.Controllers
         public IActionResult Login(string email, string pass)
         {
             if (HttpContext.Session.GetString("rol") != null) return View("Denegada");
+            
             try
             {
                 Usuario u = miSistema.Login(email, pass);
@@ -46,35 +47,11 @@ namespace Obligatorio2.Controllers
 
         public IActionResult Perfil()
         {
-            /*
-            if (HttpContext.Session.GetString("email") == null)
-            {
-                return View("Denegada");
-            }
-            else if (HttpContext.Session.GetString("rol") == "Empleado")
-            {
-                Usuario u = miSistema.BuscarUsuarioPorCorreo(HttpContext.Session.GetString("email"));
-                ViewBag.TotalPagos = miSistema.TotalPagosMensual(u);
-                return View(u);
-            }
-            else if(HttpContext.Session.GetString("rol") == "Gerente")
-            {
-                Usuario u = miSistema.BuscarUsuarioPorCorreo(HttpContext.Session.GetString("email"));
-                ViewBag.TotalPagos = miSistema.TotalPagosMensual(u);
-                ViewBag.ListadoEquipo = miSistema.UsuariosPorEquipo(u.Equipo.IdEquipo);
-                return View(u);
-            }
-
-            */
-            string rol = HttpContext.Session.GetString("rol");
-            string email = HttpContext.Session.GetString("email");
-
-            if (string.IsNullOrEmpty(rol))
-            {
-                return View("Denegada");
-            }
-
-            Usuario u = miSistema.BuscarUsuarioPorCorreo(email);
+            string rol = HttpContext.Session.GetString("rol"); // Asi la uso en dos lugares pero se buca 1 ves
+            
+            if (string.IsNullOrEmpty(rol)) return View("Denegada"); 
+            
+            Usuario u = miSistema.BuscarUsuarioPorCorreo(HttpContext.Session.GetString("email"));
             ViewBag.TotalPagos = miSistema.TotalPagosMensual(u);
 
             if (rol == "Gerente") ViewBag.ListadoEquipo = miSistema.UsuariosPorEquipo(u);

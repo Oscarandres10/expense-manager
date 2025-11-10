@@ -15,6 +15,7 @@ namespace Obligatorio2.Controllers
         public IActionResult PagoNuevo()
         {
             if (HttpContext.Session.GetString("rol") == null) return View("Denegada");
+            
             ViewBag.ListadoGastos = miSistema.Gastos;
             return View();
         }
@@ -22,8 +23,6 @@ namespace Obligatorio2.Controllers
         [HttpPost]
         public IActionResult PagoNuevoUnico(string metodoDePago, string gastoNombre, string descripcion, double monto, DateTime? fecha, int nroRecibo)
         {
-            ViewBag.ListadoGastos = miSistema.Gastos; // Tuve que agregar esta Viewbag aca para que no me de error Gastos en formulario
-            
             if (HttpContext.Session.GetString("rol") == null) return View("Denegada");
             try
             {
@@ -43,14 +42,14 @@ namespace Obligatorio2.Controllers
                 DateTime fechaPago = fecha.Value;
                 Pago elPago = new Unico(mp, g, u, descripcion, monto, fechaPago, nroRecibo);
                 miSistema.AltaPago(elPago);
-                ViewBag.Exito = "El Pago Unico Fue Realizado con Exito";
-                return View("PagoNuevo");
+                TempData["Exito"] = "El Pago Unico Fue Realizado con Exito";
+                return RedirectToAction("PagoNuevo");
                  
             }
             catch (Exception ex)
             {
-                ViewBag.Error = ex.Message;
-                return View("PagoNuevo");
+                TempData["Error"] = ex.Message;
+                return RedirectToAction("PagoNuevo");
             }
 
         }
@@ -59,7 +58,6 @@ namespace Obligatorio2.Controllers
         [HttpPost]
         public IActionResult PagoNuevoRecurrente(string tipo, string metodoDePago, string gastoNombre, string descripcion, double monto, DateTime fechaDesde, DateTime? fechaHasta)
         {
-            ViewBag.ListadoGastos = miSistema.Gastos; // Tuve que agregar esta Viewbag aca para que no me de error Gastos en formulario
             if (HttpContext.Session.GetString("rol") == null) return View("Denegada");
             
             try
@@ -76,14 +74,14 @@ namespace Obligatorio2.Controllers
 
                 Pago elPago = new Recurrente(mp, g, u, descripcion, monto, fechaDesde, fechaHasta);
                 miSistema.AltaPago(elPago);
-                ViewBag.Exito = "El Pago Recurrente Fue Realizado con Exito";
-                return View("PagoNuevo");
+                TempData["Exito"] = "El Pago Recurrente Fue Realizado con Exito";
+                return RedirectToAction("PagoNuevo");
                 
             }
             catch (Exception ex)
             {
-                ViewBag.Error = ex.Message;
-                return View("PagoNuevo");
+                TempData["Error"] = ex.Message;
+                return RedirectToAction("PagoNuevo");
             }
 
         }
