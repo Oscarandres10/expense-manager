@@ -3,35 +3,30 @@
     ViewData["Title"] = "AcercaDe";
 }
 
-<div class="container-fluid flex">
-    <div id="acercade" class="flex-column text-center">
-        <h1>Universidad Ort Uruguay</h1>
-        <h1>Facultad de Ingenieria</h1>
-        <h1>Escuela de Tecnologia</h1>
-        <div id="acercade2" class="">
-            <h2>
+<div class="container-fluid d-flex flex-column align-items-center text-center">
+    <div id="acercade">
+        <h1 class="m-5">Universidad Ort Uruguay</h1>
+        <h1 class="m-5">Facultad de Ingenieria</h1>
+        <h1 class="m-5">Escuela de Tecnologia</h1>
+
+        <h2 class="m-5">
             Obligatorio 2
             <br />
             Programacion 2
-            </h2>
+        </h2>
 
+        
+        <img class=" img-fluid img-thumbnail" src="/img/Oscar.png" alt="Foto de Persona" />
+        
 
-            <div id="acercayo" class="">
-                <img class="img-fluid img-thumbnail mx-auto d-block" src="/img/Oscar.png" alt="Foto de Persona"/>
-            </div>
-            <p>Oscar Rodriguez - 181371</p>
-            
-            <p>Grupo: N2B</p>
-            
-            <p>Docente: Santiago Baillo</p>
-            
-
-
+        <p>Oscar Rodriguez - 181371</p>
+        <p>Grupo: N2B</p>
+        <p>Docente: Santiago Baillo</p>
 
         <h3>Analista Programador</h3>
-        </div>
 
-        <div id="acercafecha">@DateTime.Now.ToShortDateString()</div>
+        <div id="acercafecha">@DateTime.Now.ToString("dd/MM/yyyy")</div>
     </div>
 </div>
+
 

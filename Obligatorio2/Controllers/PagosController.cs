@@ -1,8 +1,6 @@
 ﻿using Dominio;
 
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.CodeAnalysis.Options;
-using Newtonsoft.Json.Linq;
 
 namespace Obligatorio2.Controllers
 {
@@ -68,7 +66,6 @@ namespace Obligatorio2.Controllers
                 if (u == null) throw new Exception("El Usuario seleccionado no existe en el Sistema.");
                 if (g == null) throw new Exception("El Gasto seleccionado no existe en el Sistema.");
                 if (monto <= 0) throw new Exception("El monto no puede ser menor que 0.");
-                //if() throw new Exception("Fecha Desde ");
 
                 Pago elPago = new Recurrente(mp, g, u, descripcion, monto, fechaDesde, fechaHasta);
                 miSistema.AltaPago(elPago);
