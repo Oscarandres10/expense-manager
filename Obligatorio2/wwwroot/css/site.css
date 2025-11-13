@@ -4,6 +4,8 @@
     --verde: #2ecc71;
     --blanco: #FFF;
     --color1: #f7fafc; /* celestito */
+    --alert1: #842029;
+    --azul2: #0b2545;
 }
 
 
@@ -77,9 +79,6 @@ height: 150px;
     width: 50px;
 
 }
-
-
-
 
 .footer {
     background-color: #e9f0f5;
@@ -228,14 +227,36 @@ height: 150px;
         .card-body strong {
             color: var(--azul);
         }
+.card-body-alert {
+    /*Utilize el alert-danger de bootstrap*/
+    color: #842029;
+    background-color: #f8d7da;
+    border-color: #f5c2c7;
+    
+    /* yo */
+    padding: 5px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
 
-    .puntito {
-        width: 15px;
-        height: 15px;
-        border-radius: 50%;
-        background: #f39c12;
-        box-shadow: 0 0 0 4px rgba(243,156,18,.15);
-    }
+.card-body-success {
+    /*Utilize el alert-danger de bootstrap*/
+    color: #0f5132;
+    background-color: #d1e7dd;
+    border-color: #badbcc;
+    /* yo */
+    padding: 5px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.puntito {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #f39c12;
+    box-shadow: 0 0 0 4px rgba(243,156,18,.15);
+}
 
 
     /*  FORMULARIOS */
@@ -272,29 +293,15 @@ height: 150px;
 
 
 
-    /* ========= Profile Card ========= */
-    .profile-card {
+    /* ========= Para el Perfil  ========= */
+
+    .card-perfil {
         max-width: 520px;
         margin: 48px auto;
     }
 
-        .profile-card .tarjeta { /* optional if you wrap with .card directly */
-            border-radius: 14px;
-        }
 
-    .profile-header { /* reuse .card-header if you like; kept for custom paddings */
-        background: var(--azul);
-        color: #fff;
-        font-weight: 700;
-        padding: 14px 18px;
-        font-size: 1.25rem;
-    }
-
-    .profile-body {
-        padding: 22px;
-    }
-
-    .avatar-wrap {
+    .perfil-avatar {
         width: 110px;
         height: 110px;
         border: 4px solid #fff;
@@ -311,7 +318,7 @@ height: 150px;
         font-weight: 800;
     }
 
-    .info-row {
+    .perfil-datos {
         display: flex;
         gap: 12px;
         align-items: center;
@@ -319,17 +326,18 @@ height: 150px;
         border-bottom: 1px solid rgba(16,54,97,.15);
     }
 
-        .info-row:last-child {
+        .perfil-datos:last-child {
             border-bottom: none;
         }
 
-    .info-label {
+
+    .perfil-datos-label {
         width: 160px;
         color: var(--azul);
         font-weight: 700;
     }
 
-    .info-value {
+    .perfil-datos-dato {
         flex: 1;
-        color: #0b2545;
+        color: var(--azul2);
     }

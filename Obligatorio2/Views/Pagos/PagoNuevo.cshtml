@@ -11,13 +11,32 @@
 
 @if (TempData["Error"] != null)
 {
-    <div class="alert alert-danger">@TempData["Error"]</div>
+    <div class="container d-flex justify-content-center my-3">
+    <div class="card col-6 d-flex">
+        <div class="d-flex flex-column">
+                <div class="card-body-alert">
+                    <span class="">@TempData["Error"]</span>
+             </div>
+        </div>
+
+    </div>
+    </div>
 }
 @if (TempData["Exito"] != null)
 {
-    <div class="alert alert-success">@TempData["Exito"]</div>
+    <div class="container d-flex justify-content-center my-5">
+        <div class="card col-6 d-flex">
+            <div class="d-flex flex-column">
+                <div class="card-body-success">
+                    <span class="">@TempData["Exito"]</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
 }
-<br />
+
 
 <div class="container d-flex  justify-content-center">
     <div class="mb-0">

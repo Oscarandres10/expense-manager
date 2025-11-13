@@ -55,7 +55,7 @@ namespace Obligatorio2.Controllers
             ViewBag.TotalPagos = miSistema.TotalPagosMensual(u);
 
             if (rol == "Gerente") ViewBag.ListadoEquipo = miSistema.UsuariosPorEquipo(u);
-            
+            ViewBag.Iniciales = miSistema.PalabraReducida(u.Nombre, 1) + miSistema.PalabraReducida(u.Apellido, 1);
             return View(u);
 
         }

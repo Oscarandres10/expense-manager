@@ -26,7 +26,7 @@
     {
                     
            <tr>
-               <td colspan="5">No hay pagos en el mes actual</td>
+                    <td colspan="5"><span class="text-danger">No hay pagos en el mes actual</span></td>
             </tr>
                    
     }
@@ -67,9 +67,9 @@
         <tbody class="tabla-body">
         @if (ViewBag.Listado.Count == 0)
         {
-                    
-               <tr>
-                   <td colspan="5">No hay pagos en el mes actual</td>
+
+                <tr>
+                    <td colspan="5"><span class="text-danger">No hay pagos.</span></td>
                 </tr>
                    
         }

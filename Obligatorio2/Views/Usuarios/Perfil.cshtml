@@ -4,22 +4,48 @@
     ViewData["Title"] = "Perfil";
 }
 
-<h1>Perfil</h1>
-<br />
 
-<p>Email: @Model.Email</p>
-<p>Nombre: @Model.Nombre</p>
-<p>Apellido: @Model.Apellido</p>
-<p>Fecha de Ingreso: @Model.Fecha.ToString("dd/MM/yyyy")</p>
-<p>Rol: @Model.Rol.ToString()</p>
-<p>Equipo: @Model.Equipo.Nombre</p>
-<p>Gastos del Mes: $@ViewBag.TotalPagos</p>
+<div class="card-perfil">
+    <div class="card-header text-start">Perfil</div>
 
+    <div class="card-body m-0">
+        <div class="perfil-avatar">@ViewBag.Iniciales</div> <!-- Aca si Quisiera se podria remplazar por imagen con una Viewbag -->
+
+        <div class="row perfil-datos align-items-center">
+            <div class="perfil-datos-label">Nombre</div>
+            <div class="perfil-datos-dato">@Model.Nombre</div>
+        </div>
+        <div class="row perfil-datos align-items-center">
+            <div class="perfil-datos-label">Apellido</div>
+            <div class="perfil-datos-dato">@Model.Apellido</div>
+        </div>
+        <div class="row perfil-datos align-items-center">
+            <div class="perfil-datos-label">Email</div>
+            <div class="perfil-datos-dato">@Model.Email</div>
+        </div>
+        <div class="row perfil-datos align-items-center">
+            <div class="perfil-datos-label">Rol</div>
+            <div class="perfil-datos-dato">@Model.Rol.ToString()</div>
+        </div>
+        <div class="row perfil-datos align-items-center">
+            <div class="perfil-datos-label">Fecha ingreso</div>
+            <div class="perfil-datos-dato">@Model.Fecha.ToString("dd/MM/yyyy")</div>
+        </div>
+        <div class="row perfil-datos align-items-center">
+            <div class="perfil-datos-label">Equipo</div>
+            <div class="perfil-datos-dato">@Model.Fecha.ToString("dd/MM/yyyy")</div>
+        </div>
+        <div class="row perfil-datos align-items-center">
+            <div class="perfil-datos-label">Gastos del Mes</div>
+            <div class="perfil-datos-dato">@ViewBag.TotalPagos</div>
+        </div>
+    </div>
+</div>
 
 <hr/>
 @if (ViewBag.ListadoEquipo != null)
 {
-            <div class="container-fluid tablaNombre d-flex">
+ <div class="container-fluid tablaNombre d-flex">
         <span>Equipo: <strong>@Model.Equipo.Nombre</strong></span>
             </div>
             <div class="tabla-borde table-responsive" data-tab="@Model.Equipo.Nombre">
@@ -48,5 +74,8 @@
                     </tbody>
                 </table>
             </div>
+
 }
+
+
 
