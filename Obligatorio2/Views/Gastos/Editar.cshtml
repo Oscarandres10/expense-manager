@@ -7,26 +7,32 @@
 <header class="viewTitle d-flex justify-content-center">
     <h1 class="">Editar Gasto</h1>
 </header>
-<br />
 
-<div class="d-flex justify-content-center">
-    <form method="post" action="/Gastos/editar" class="form-card col-12">
-        <div class="form-card-header">Editar Gasto</div>
-        <div class="d-flex flex-column p-4">
+
+<form method="post" action="/Gastos/editar" class="mt-4">
+    <input type="hidden" name="nombreViejo" value="@Model.Nombre" /> @* INPUT Escondido con el Nombre Anterior *@
+
+    <div class="container d-flex justify-content-center">
+        <div class="card col-6 d-flex">
+            <div class="card-header">Editar Gasto</div>
+
+            <div class="card-body p-4">
             
-            <input type="hidden" name="nombreViejo" value="@Model.Nombre" />
-            
-            <div class="mb-3 mt-3">
-                <label class="col-3" for="nombre">Nombre:</label>
-                <input id="nombre" class="col-6 form-control" name="nombre" type="text" value="@Model.Nombre" />
+                <div class="mb-3 mt-3">
+                    <label class="" for="nombre">Nombre:</label>
+                    <input id="nombre" class="form-control" name="nombre" type="text" value="@Model.Nombre" />
+                </div>
+                <div class="mb-3 mt-3">
+                    <label class="" for="descripcion">Descripcion:</label>
+                    <input id="descripcion" class="form-control" name="descripcion" type="text" value="@Model.Descripcion" />
+                </div>
+                <div class="d-flex justify-content-center">
+                    <input class="btn" type="submit" value="Editar el Gasto" /> @* INPUT con el SUBMIT *@
+                </div>
             </div>
-            <div class="mb-3 mt-3">
-                <label class="col-3" for="descripcion">Descripcion:</label>
-                <input id="descripcion" class="col-6 form-control" name="descripcion" type="text" value="@Model.Descripcion" />
-            </div>
-            <input class="btn" type="submit" value="Editar el Gasto"/>
         </div>
-    </form>
-</div>
+    
+    </div>
+</form>
 
 
