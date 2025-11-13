@@ -3,6 +3,7 @@
     --gris: #D8E1E6;
     --verde: #2ecc71;
     --blanco: #FFF;
+    --color1: #f7fafc; /* celestito */
 }
 
 
@@ -120,6 +121,7 @@ height: 150px;
 /* TABLAS MODIFICADAS */
 
 
+/* ========= Tables ========= */
 .tabla-borde {
     background: var(--gris);
     border: 2px solid var(--azul);
@@ -127,6 +129,20 @@ height: 150px;
     padding: 1rem;
 }
 
+    .tabla-borde .table {
+        --bs-table-striped-bg: #F3F6F9;
+        --bs-table-hover-bg: rgba(16,54,97,.07);
+        --bs-border-color: rgba(16,54,97,.20);
+        margin: 0;
+        border-radius: .75rem;
+        overflow: hidden;
+    }
+
+        .tabla-borde .table tbody :is(td, th) {
+            padding: .85rem 1rem;
+            vertical-align: middle;
+            color: #10243b;
+        }
 
 .tabla-encabezado th {
     background: var(--azul);
@@ -135,56 +151,30 @@ height: 150px;
     font-weight: 600;
 }
 
-.tabla-borde .table {
-    --bs-table-striped-bg: #F3F6F9; 
-    --bs-table-hover-bg: rgba(16,54,97,.07); 
-    --bs-border-color: rgba(16,54,97,.20); 
-   
-    margin: 0;
-    border-radius: .75rem;
-    overflow: hidden;
-}
-
-    .tabla-borde .table tbody td,
-    .tabla-borde .table tbody th {
-        padding: .85rem 1rem;
-        vertical-align: middle;
-        color: #10243b;
-    }
-
 .tablaNombre {
     padding-left: 20px;
 }
 
     .tablaNombre span {
-        
-        background-color: #0b2c6a;
-        color: white;
-        border: none;
+        background: #0b2c6a;
+        color: #fff;
+        border: 0;
         padding: 10px 30px;
         font-size: 22px;
         font-weight: 600;
         border-top-left-radius: 10px;
         border-top-right-radius: 10px;
-        
     }
 
+/* ========= Cards (Bootstrap) ========= */
 
-
-/*  FORMULARIOS */
-
-
-/* Caja del formulario */
-.form-card {
-    max-width: 800px;
+.card {
     background: #fff;
     border: 2px solid var(--azul);
-    border-radius: 12px;
-    
+    overflow: hidden;
 }
 
-/* Header azul */
-.form-card-header {
+.card-header {
     background: var(--azul);
     color: #fff;
     text-align: center;
@@ -193,11 +183,35 @@ height: 150px;
     font-size: 1.2rem;
 }
 
-/* Cuerpo del formulario */
-.form-card-body {
+.card-body {
+    background: var(--color1);
     padding: 1.5rem;
-    background: #fff;
+    border: solid 2px var(--azul);
+    margin: 20px;
 }
+    .card-body strong {
+        color: var(--azul);
+    }
+
+.puntito {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #f39c12;
+    box-shadow: 0 0 0 4px rgba(243,156,18,.15);
+}
+
+
+/*  FORMULARIOS */
+/* = Form Card (specialization of .card) = */
+.form-card {
+    max-width: 800px;
+}
+
+    .form-card.compact {
+        max-width: 420px;
+    }
+/* use when needed */
 
 label {
     font-weight: 600;
@@ -213,29 +227,69 @@ label {
 }
 
     .form-control:focus, .form-select:focus {
-        box-shadow: 0 0 0 3px rgba(16, 54, 97, 0.2);
+        box-shadow: 0 0 0 3px rgba(16,54,97,.2);
         border-color: var(--azul);
     }
 
-/* Botón “Guardar” */
-.btn-guardar {
-    background: linear-gradient(to right, #0b2c6a, var(--verde));
-    border: none;
-    color: #fff;
-    font-weight: 600;
-    padding: .6rem 1.5rem;
-    border-radius: .6rem;
-    width: 100%;
-    transition: opacity .2s;
+
+/* ========= Profile Card ========= */
+.profile-card {
+    max-width: 520px;
+    margin: 48px auto;
 }
 
-    .btn-guardar:hover {
-        opacity: .9;
+    .profile-card .tarjeta { /* optional if you wrap with .card directly */
+        border-radius: 14px;
     }
 
-    .textinfo {
-        color: var(--azul);
-        font-size: 10px;
-        padding: 0;
-        margin: 0;
+.profile-header { /* reuse .card-header if you like; kept for custom paddings */
+    background: var(--azul);
+    color: #fff;
+    font-weight: 700;
+    padding: 14px 18px;
+    font-size: 1.25rem;
+}
+
+.profile-body {
+    padding: 22px;
+}
+
+.avatar-wrap {
+    width: 110px;
+    height: 110px;
+    border: 4px solid #fff;
+    outline: 2px solid var(--azul);
+    border-radius: 50%;
+    overflow: hidden;
+    margin: -56px auto 16px;
+    background: #EAF0F4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    color: var(--azul);
+    font-weight: 800;
+}
+
+.info-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(16,54,97,.15);
+}
+
+    .info-row:last-child {
+        border-bottom: none;
     }
+
+.info-label {
+    width: 160px;
+    color: var(--azul);
+    font-weight: 700;
+}
+
+.info-value {
+    flex: 1;
+    color: #0b2545;
+}

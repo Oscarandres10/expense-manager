@@ -7,50 +7,35 @@
     <h1 class="">Borrar Gasto</h1>
 </header>
 
-<br />
-<form method="post" action="/Gastos/borrargasto">
-<div class="container text-center">
-    
 
-    <div class="confirm-card">
-        <div class="confirm-card-header">
+<form class="mt-4" method="post" action="/Gastos/borrargasto">
+
+<div class="container d-flex justify-content-center">
+    <div class="card col-6 d-flex">
+        <div class="card-header">
             Confirmar borrado
         </div>
 
-        <div class="confirm-card-body text-start">
-            <div class="resume-box mb-3">
+        <div class="card-body text-start">
+            <div class=" mb-3">
                 <p><strong>El Gasto seleccionado es:</strong></p>
                 <p><strong>Nombre:</strong> @Model.Nombre</p>
                 <p><strong>Descripción:</strong> @Model.Descripcion</p>
             </div>
-
-            <div class="warning-row">
-                <span class="warning-dot"></span>
-                <span>¿Está seguro que quiere borrar el gasto?</span>
-            </div>
+        </div>
+        <div class="col-12 d-flex justify-content-center align-items-center mb-4">
+                <span class="puntito me-1"></span>
+            <span class="fs-5">¿Está seguro que quiere borrar el gasto?</span>
         </div>
 
-        <div class="confirm-card-footer">
-            <button type="button" class="btn btn-cancelar">
-                Cancelar
-            </button>
-            @* <button type="submit" class="btn btn-borrar">
-                Borrar
-            </button> *@
-            <input type="hidden" name="nombre" value="@Model.Nombre" />
-            <input class="btn btn-borrar" type="submit" value="Borrar" />
+        <div class="d-flex col-12 justify-content-center gap-3 mb-4">
+            <button class="btn col-4" id="btnCancelar" type="button">Cancelar</button>
+            <input type="hidden" name="nombre" value="@Model.Nombre" />   @* Input para Nombre *@
+            <input class="btn col-4" type="submit" value="Borrar" />      @* Input  Submit *@
             
         </div>
     </div>
 </div>
 </form>
 
-        <script>
-
-            let btn = document.querySelector("#btnCancelar")
-              btn.addEventListener('click', RedireccionCancelar);
-
-            function RedireccionCancelar() {
-                window.location.href = "/Gastos/Listado";
-            }
-        </script>
+        
