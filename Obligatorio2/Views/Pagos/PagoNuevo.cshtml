@@ -30,13 +30,13 @@
 </div>
 
 <form action="/Pagos/pagonuevounico" method="post" class="">
-<div id="MostrarUnico"  class="container d-flex justify-content-center">
+<div id="MostrarUnico"  class="container d-flex justify-content-center mt-3">
     <div class="card col-6 d-flex">
         <div class="card-header">Agregar Pago Nuevo</div>
-        <div class="d-flex flex-column p-4">
-            <div class="mb-3 mt-3">
-                <label class="col-3" for="metodo">Metodo de Pago:</label>
-                <select class="col-6 form-control" id="metodo" name="metodoDePago">
+        <div class="d-flex flex-column p-5">
+            <div class="mb-3 row">
+                <label class="" for="metodo">Metodo de Pago:</label>
+                <select class=" form-control" id="metodo" name="metodoDePago">
                     @foreach (MetodoDePago mp in Enum.GetValues(typeof(MetodoDePago)))
                     {
                         <option value="@mp">@mp</option>
@@ -44,9 +44,9 @@
                 </select>
             </div>
 
-            <div class="mb-3">
-                <label class="col-3" for="gasto">Elegir Gasto:</label>
-                <select class="col-6 form-control" id="gasto" name="gastoNombre">
+            <div class="mb-3 row">
+                <label class="" for="gasto">Elegir Gasto:</label>
+                <select class="form-control" id="gasto" name="gastoNombre">
                     @foreach (Gasto g in ViewBag.ListadoGastos)
                     {
                         <option value="@g.Nombre.ToString()">@g.Nombre</option>
@@ -54,44 +54,42 @@
                 </select>
             </div>
 
-            <div class="mb-3 col-12">
-                <label class="col-3" for="descripcion">Descripcion:</label>
-                <input class="col-6 form-control" id="descripcion" type="text" name="descripcion" />
+            <div class="mb-3 row">
+                <label class="" for="descripcion">Descripcion:</label>
+                <input class="form-control" id="descripcion" type="text" name="descripcion" />
             </div>
 
-            <div class="mb-3">
-                <label class="col-3" for="total">Monto a Pagar:</label>
-                <input class="col-6 form-control" id="total" type="text" name="monto" />
+            <div class="mb-3 row">
+                <label class="" for="total">Monto a Pagar:</label>
+                <input class=" form-control" id="total" type="text" name="monto" />
             </div>
 
-            <div class="mb-3 ">
-                <label class="col-3" for="fecha">Fecha:</label>
-                <input class="col-6 form-control" id="fecha" type="date" name="Fecha" />
+            <div class="mb-3 row">
+                <label class="" for="fecha">Fecha:</label>
+                <input class="form-control" id="fecha" type="date" name="Fecha" />
             </div>
 
-            <div class="mb-3 ">
-                <label class="col-3" for="nroRecibo">Nro. Recibo</label>
-                <input class="col-6 form-control" id="nroRecibo" type="number" name="nroRecibo" />
+            <div class="mb-3 row">
+                <label class="" for="nroRecibo">Nro. Recibo</label>
+                <input class="form-control" id="nroRecibo" type="number" name="nroRecibo" />
             </div>
-            <div class="col-12 text-center">
+            <div class="col-12 text-center mt-3">
                 <input class="btn btn-primary" type="submit" value="Ingresar Pago" />
             </div>
         </div>
-    
+    </div>
 </div>
  </form>
 
-    <div id="MostrarRecurrente" class="d-none justify-content-center">
-        <form action="/Pagos/pagonuevorecurrente" method="post" class="form-card col-12">
-
-            <div class="form-card-header">Agregar Pago Nuevo</div>
-        
-            <div class="d-flex flex-column p-4">
-       
-
-                <div class="mb-3">
-                    <label class="col-3" for="metodo">Metodo de Pago:</label>
-                <select class="col-6 form-control" id="metodo" name="MetodoDePago">
+ <form action="/Pagos/pagonuevorecurrente" method="post">
+ 
+    <div id="MostrarRecurrente" class="container d-none justify-content-center mt-3">
+        <div class="card col-6 d-flex">
+            <div class="card-header">Agregar Pago Nuevo</div>
+            <div class="d-flex flex-column p-5">
+                <div class="mb-3 row">
+                    <label class="" for="metodo">Metodo de Pago:</label>
+                    <select class=" form-control" id="metodo" name="MetodoDePago">
                         @foreach (MetodoDePago mp in Enum.GetValues(typeof(MetodoDePago)))
                         {
                             <option value="@mp">@mp</option>
@@ -99,9 +97,9 @@
                     </select>
                 </div>
 
-                <div class="mb-3">
-                    <label class="col-3" for="gastoRec">Elegir Gasto:</label>
-                <select class="col-6 form-control" id="gastoRec" name="gastoNombre">
+                <div class="mb-3 row">
+                    <label class="" for="gastoRec">Elegir Gasto:</label>
+                <select class=" form-control" id="gastoRec" name="gastoNombre">
                         @foreach (Gasto g in ViewBag.ListadoGastos)
                         {
                             <option value="@g.Nombre.ToString()">@g.Nombre</option>
@@ -109,58 +107,31 @@
                     </select>
                 </div>
 
-                <div class="mb-3">
-                    <label class="col-3" for="descripcion">Descripcion:</label>
-                <input class="col-6 form-control" id="descripcion" type="text" name="Descripcion" />
+                <div class="mb-3 row">
+                    <label class="" for="descripcion">Descripcion:</label>
+                <input class="form-control" id="descripcion" type="text" name="Descripcion" />
                 </div>
 
-                <div class="mb-3">
-                    <label class="col-3" for="total">Monto a Pagar:</label>
-                <input class="col-6 form-control" id="total" type="text" name="Monto" />
+                <div class="mb-3 row">
+                    <label class="" for="total">Monto a Pagar:</label>
+                <input class=" form-control" id="total" type="text" name="Monto" />
                 </div>
 
-                <div class="mb-3">
-                    <label class="col-3" for="fechaDesde">Fecha Desde:</label>
-                    <input class="col-6 form-control" id="fechaDesde" type="date" name="FechaDesde" />
+                <div class="mb-3 row">
+                    <label class="" for="fechaDesde">Fecha Desde:</label>
+                    <input class=" form-control" id="fechaDesde" type="date" name="FechaDesde" />
                 </div>
 
-                <div class="mb-3">
+                <div class="mb-3 row">
                     
-                    <label class="col-4" for="fechaHasta">Fecha Hasta: <span class="textinfo">Nota: Solo si tiene fin.</span></label>
-                    <input class="col-6 form-control" id="fechaHasta" type="date" name="fechaHasta" />
+                    <label class="" for="fechaHasta">Fecha Hasta: <span class="textinfo">Nota: Solo si tiene fin.</span></label>
+                    <input class=" form-control" id="fechaHasta" type="date" name="fechaHasta" />
                 </div>
 
-                <div class="col-12 text-center">
+                <div class="col-12 text-center mt-3">
                     <input class="btn btn-primary" type="submit" value="Ingresar Pago" />
                 </div>
             </div>
-        </form>
+        </div>
     </div>
-
-<script>
-    
-    function TipoPago() {
-        
-        var tipo = document.getElementById("tipo").value;
-        var mUnico = document.getElementById("MostrarUnico");
-        var mRecurrente = document.getElementById("MostrarRecurrente");
-
-        if (tipo === "1") {
-          // show Único
-          mUnico.classList.remove('d-none');
-          mUnico.classList.add('d-flex');
-
-          // hide Recurrente
-          mRecurrente.classList.add('d-none');
-          mRecurrente.classList.remove('d-flex');
-        } else if (tipo === "2") {
-          // show Recurrente
-          mRecurrente.classList.remove('d-none');
-          mRecurrente.classList.add('d-flex');
-
-          // hide Único
-          mUnico.classList.add('d-none');
-          mUnico.classList.remove('d-flex');
-        }
-    }
-</script>
+    </form>
