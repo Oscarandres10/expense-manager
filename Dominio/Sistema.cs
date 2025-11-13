@@ -412,8 +412,8 @@ namespace Dominio
             if (elUsuario == null) throw new Exception("El usuario no puede ser nulo");
 
             string crearEmail = "";
-            string nombre = PalabraReducida(elUsuario.Nombre.ToLower(),null);
-            string apellido = PalabraReducida(elUsuario.Apellido.ToLower(),null);
+            string nombre = PalabraReducida(elUsuario.Nombre.ToLower(), 3);
+            string apellido = PalabraReducida(elUsuario.Apellido.ToLower(), 3);
             string dominio = "@laempresa.com";
 
             int num = 1;
@@ -431,14 +431,11 @@ namespace Dominio
 
         }
 
-        public string PalabraReducida(string palabra, int? num)
+        public string PalabraReducida(string palabra, int num)
         {
             string reducida = "";
-            int cant = num ?? 3;
-            //if (num != null) cant = num;
             
-
-            for(int x = 0; x < cant && x < palabra.Length; x++)
+            for(int x = 0; x < num && x < palabra.Length; x++)
             {
                
                 reducida += palabra[x];
