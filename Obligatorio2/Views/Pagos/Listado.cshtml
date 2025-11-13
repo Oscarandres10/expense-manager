@@ -5,27 +5,32 @@
 
 <h1>Pagos</h1>
 <br /><br />
-@if (ViewBag.ListadoMensual.Count == 0)
-{
-    <table class="table table-striped">
-        <tr>
-            <td>No hay pagos en el mes actual</td>
-        </tr>
-    </table>
-}
-else
-{
-    <h2>Listado de Pagos en Mes Actual</h2>
-    <table class="table table-striped">
-        <tr>
-            <td>Tipo</td>
-            <td>Descripcion</td>
-            <td>Fecha</td>
-            <td>Metodo de Pago</td>
-            <td>Monto</td>
-        </tr>
 
-        @foreach (Pago p in ViewBag.ListadoMensual)
+    <h2>Listado de Pagos en Mes Actual</h2>
+    <div class="tabla-borde table-responsive">
+        <table class="table table-striped table-hover mb-0">
+            <thead class="tabla-encabezado">
+                <tr>
+                    <th>Tipo</th>
+                    <th>Descripcion</th>
+                    <th>Fecha</th>
+                    <th>Metodo de Pago</th>
+                    <th>Monto</th>
+                </tr>
+            </thead>
+            <tbody class="tabla-body">
+
+    @if (ViewBag.ListadoMensual.Count == 0)
+    {
+                    
+           <tr>
+               <td colspan="5">No hay pagos en el mes actual</td>
+            </tr>
+                   
+    }
+    else
+    {
+    @foreach (Pago p in ViewBag.ListadoMensual)
         {
           
             <tr>
@@ -38,23 +43,36 @@ else
 
             </tr>
         }
+    }
+        </tbody>
     </table>
-}
+    </div>
 
-<br />
+
 <hr />
-<br />
-<br />
 <h2>Todos los Pagos</h2>
-    <table class="table table-striped">
+<div class="tabla-borde table-responsive">
+    <table class="table table-striped table-hover mb-0">
+        <thead class="tabla-encabezado">
         <tr>
-            <td>Tipo</td>
-            <td>Descripcion</td>
-            <td>Fecha</td>
-            <td>Metodo de Pago</td>
-            <td>Monto</td>
+            <th>Tipo</th>
+            <th>Descripcion</th>
+            <th>Fecha</th>
+            <th>Metodo de Pago</th>
+            <th>Monto</th>
         </tr>
-
+        </thead>
+        <tbody class="tabla-body">
+        @if (ViewBag.Listado.Count == 0)
+        {
+                    
+               <tr>
+                   <td colspan="5">No hay pagos en el mes actual</td>
+                </tr>
+                   
+        }
+        else
+        {
         @foreach (Pago p in ViewBag.Listado)
         {//mp, g, u, descripcion, monto, fecha, nroRecibo
          <tr>
@@ -65,4 +83,8 @@ else
              <td>@p.MontoTotal()</td>
          </tr>
         }
+        }
+        </tbody>
+
     </table>
+</div>

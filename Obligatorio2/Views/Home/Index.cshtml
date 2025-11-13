@@ -2,7 +2,52 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Sistema de Gestion de Pagos</p>
-</div>
+@* <div id="homepageid" class="container text-center m-auto"> *@
+    <section class="container text-center">
+    <h1 id="bienvenido" class="d-inline-block m-auto display-6">Welcome</h1>
+    </section>
+
+<section class="container m-auto">
+    <div class="container-fluid m-auto">
+        <div class="container-fluid d-flex flex-column flex-md-row align-items-center">
+            <div class="me-md-4 flex-shrink-0">
+                <img class="bannerlogo" src="/img/logo2.png" alt="Logo">
+            </div>
+            <div class="w-100">
+                <div>
+                    <h1 class="payment flex-nowrap mb-2">PAYMENT MANAGEMENT SYSTEM</h1>
+                    <span class="seamless d-block">Seamless. Secure. Smart</span>
+                </div>
+                <div class="mt-3 d-flex">
+                    <button id="btngetstarted" class="boton-ubicacion btn ms-auto">GET STARTED</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+   
+
+
+<script>
+    window.onload = CartelBienvenida();
+    
+    function CartelBienvenida() {
+        let texto = document.getElementById("bienvenido");
+
+        setInterval(() => {
+            if (texto.textContent === "Welcome") {
+                texto.textContent = "Bienvenido";
+            } else {
+                texto.textContent = "Welcome";
+            }
+        }, 2000);
+    }
+
+    let btn = document.querySelector("#btngetstarted")
+    btn.addEventListener('click', Redireccion);
+
+    function Redireccion() {
+        window.location.href = "/Usuarios/Login";
+    }
+
+</script>

@@ -97,6 +97,8 @@ namespace Obligatorio2.Controllers
             ViewBag.ListadoMensual = miSistema.PagosMensualPorUsuario(u);
             return View();
         }
+        
+
 
         [HttpGet]
         public IActionResult ListadoEquipo()
@@ -110,6 +112,7 @@ namespace Obligatorio2.Controllers
             ViewBag.Mes = mes;
             ViewBag.Anio = anio;
             ViewBag.ListadoEquipo = miSistema.PagosMensualPorEquipo(u, mes, anio);
+            ViewBag.Equipo = u.Equipo.Nombre;
             return View();
         }
 
@@ -123,7 +126,7 @@ namespace Obligatorio2.Controllers
             ViewBag.Mes = mes;
             ViewBag.Anio = anio;
             ViewBag.ListadoEquipo = miSistema.PagosMensualPorEquipo(u, mes, anio);
-
+            ViewBag.Equipo = u.Equipo.Nombre;
             return View();
         }
     }

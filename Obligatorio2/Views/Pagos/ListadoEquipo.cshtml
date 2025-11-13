@@ -1,12 +1,11 @@
 ﻿@using Dominio;
 @{
-    ViewData["Title"] = "ListadoEquipo";
+    ViewData["Title"] = $"Equipo: {ViewBag.Equipo} - Listado De Pagos";
 }
 <div class="container-fluid d-flex justify-content-between align-items-center mb-3">
-    <div>
-        <h1>Listado Pagos de mi Equipo</h1>
+    <div class="">
+        <h1>@ViewBag.Equipo</h1>
     </div>
-
     <div>
         <!-- base: column; at lg: row -->
         <form method="post" action="/Pagos/ListadoEquipo"
@@ -24,13 +23,13 @@
                        class="form-control form-control-sm" style="width: 110px;">
             </div>
 
-            <input type="submit" value="Buscar" class="btn btn-primary btn-sm">
+            <input type="submit" value="Buscar" class="btn">
         </form>
     </div>
 </div>
 
-<br />
-<br />
+
+<h4> Listado De Pagos Mensual</h4>
 @if (ViewBag.ListadoEquipo == null || ViewBag.ListadoEquipo.Count == 0)
 {
     <table class="table table-striped">
@@ -41,28 +40,33 @@
 }
 else
 {
-    <table class="table table-striped">
-        <tr>
-            <td>Usuario</td>
-            <td>Tipo</td>
-            <td>Descripcion</td>
-            <td>Fecha</td>
-            <td>Metodo de Pago</td>
-            <td>Monto</td>
-        </tr>
-
-        @foreach (Pago p in ViewBag.ListadoEquipo)
-        {
+    <div class="tabla-borde table-responsive">
+        <table class="table table-striped table-hover mb-0">
+            <thead class="tabla-encabezado">
+                <tr>
+                    <th>Usuario</th>
+                    <th>Tipo</th>
+                    <th>Descripcion</th>
+                    <th>Fecha</th>
+                    <th>Metodo de Pago</th>
+                    <th>Monto</th>
+                </tr>
+            </thead>
+            <tbody class="tabla-body">
+            @foreach (Pago p in ViewBag.ListadoEquipo)
+            {
             
-            <tr>
-                <td>@p.Usuario.Email</td>
-                <td>@p.TipoPago()</td>
-                <td>@p.Descripcion</td>
-                <td>@p.FechaDePago()</td>
-                <td>@p.MetodoDePago</td>
-                <td>@p.MontoTotal()</td>
+                <tr>
+                    <td>@p.Usuario.Email</td>
+                    <td>@p.TipoPago()</td>
+                    <td>@p.Descripcion</td>
+                    <td>@p.FechaDePago()</td>
+                    <td>@p.MetodoDePago</td>
+                    <td>@p.MontoTotal()</td>
 
-            </tr>
-        }
-    </table>
+                </tr>
+            }
+                </tbody>
+        </table>
+    </div>
 }

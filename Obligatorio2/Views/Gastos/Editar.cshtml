@@ -1,17 +1,32 @@
 ﻿@using Dominio;
 @model Gasto;
 @{
-    ViewData["Title"] = "Editar";
+    ViewData["Title"] = "Editar Gasto";
 }
 
-<h1>Editar</h1>
+<header class="viewTitle d-flex justify-content-center">
+    <h1 class="">Editar Gasto</h1>
+</header>
+<br />
 
-
-<form method="post" action="/Gastos/editar">
-<input type="hidden" name="nombreViejo" value="@Model.Nombre" />
-<input name="nombre" type="text" value="@Model.Nombre"/>
-<input name="descripcion" type="text" value="@Model.Descripcion" />
-<input type="submit" value="Editar el Gasto"/>
-</form>
+<div class="d-flex justify-content-center">
+    <form method="post" action="/Gastos/editar" class="form-card col-12">
+        <div class="form-card-header">Editar Gasto</div>
+        <div class="d-flex flex-column p-4">
+            
+            <input type="hidden" name="nombreViejo" value="@Model.Nombre" />
+            
+            <div class="mb-3 mt-3">
+                <label class="col-3" for="nombre">Nombre:</label>
+                <input id="nombre" class="col-6 form-control" name="nombre" type="text" value="@Model.Nombre" />
+            </div>
+            <div class="mb-3 mt-3">
+                <label class="col-3" for="descripcion">Descripcion:</label>
+                <input id="descripcion" class="col-6 form-control" name="descripcion" type="text" value="@Model.Descripcion" />
+            </div>
+            <input class="btn" type="submit" value="Editar el Gasto"/>
+        </div>
+    </form>
+</div>
 
 

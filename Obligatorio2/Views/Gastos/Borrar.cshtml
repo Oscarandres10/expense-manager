@@ -3,19 +3,54 @@
 @{
     ViewData["Title"] = "Borrar";
 }
+<header class="viewTitle d-flex justify-content-center">
+    <h1 class="">Borrar Gasto</h1>
+</header>
 
-<h1>Borrar Gasto</h1>
-<br />
-<br />
-<p>El Gasto seleccionado es:</p>
-<p>Nombre: @Model.Nombre</p>
-<p>Descripcion: @Model.Descripcion</p>
-<br />
 <br />
 <form method="post" action="/Gastos/borrargasto">
-    <p>
-        <strong>Esta Seguro que quiere borrar el gasto?</strong>
-    </p>
-    <input type="hidden" name="nombre" value="@Model.Nombre" />
-    <input class="btn btn-primary" type="submit" value="Borrar Gasto"/>
+<div class="container text-center">
+    
+
+    <div class="confirm-card">
+        <div class="confirm-card-header">
+            Confirmar borrado
+        </div>
+
+        <div class="confirm-card-body text-start">
+            <div class="resume-box mb-3">
+                <p><strong>El Gasto seleccionado es:</strong></p>
+                <p><strong>Nombre:</strong> @Model.Nombre</p>
+                <p><strong>Descripción:</strong> @Model.Descripcion</p>
+            </div>
+
+            <div class="warning-row">
+                <span class="warning-dot"></span>
+                <span>¿Está seguro que quiere borrar el gasto?</span>
+            </div>
+        </div>
+
+        <div class="confirm-card-footer">
+            <button type="button" class="btn btn-cancelar">
+                Cancelar
+            </button>
+            @* <button type="submit" class="btn btn-borrar">
+                Borrar
+            </button> *@
+            <input type="hidden" name="nombre" value="@Model.Nombre" />
+            <input class="btn btn-borrar" type="submit" value="Borrar" />
+            
+        </div>
+    </div>
+</div>
 </form>
+
+        <script>
+
+            let btn = document.querySelector("#btnCancelar")
+              btn.addEventListener('click', RedireccionCancelar);
+
+            function RedireccionCancelar() {
+                window.location.href = "/Gastos/Listado";
+            }
+        </script>

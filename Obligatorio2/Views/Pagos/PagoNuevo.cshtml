@@ -4,8 +4,10 @@
     ViewData["Title"] = "PagoNuevo";
 }
 
-<h1>PagoNuevo</h1>
-<br />
+<header class="viewTitle d-flex justify-content-center">
+    <h1 class="">Pago Nuevo</h1>
+</header>
+
 
 @if (TempData["Error"] != null)
 {
@@ -17,105 +19,151 @@
 }
 <br />
 
-
-        <select id="tipo" name="tipo" onchange="TipoPago()">
-            <option value="0">Elegir tipo:</option>
-            <option value="1">Unico</option>
-            <option value="2">Recurrente</option>
+<div class="container d-flex  justify-content-center">
+    <div class="mb-0">
+        <label for="tipo">Tipo de Pago:</label>
+        <select class="form-select" id="tipo" name="tipo" onchange="TipoPago()">
+                    <option value="1">Unico</option>
+                    <option value="2">Recurrente</option>
         </select>
-    
+    </div>
+</div>
 
 <br />
 <br />
 
-<div id="MostrarUnico" style="display:none;">
-<form action="/Pagos/pagonuevounico" method="post">    
-        <label for="metodo">Metodo de Pago:</label>
-        <select id="metodo" name="metodoDePago">
-            @foreach (MetodoDePago mp in Enum.GetValues(typeof(MetodoDePago)))
-            {
-                <option value="@mp">@mp</option>
-            }
-        </select>
-        <label for="gasto">Elegir Gasto:</label>
-        <select id="gasto" name="gastoNombre">
-            @foreach (Gasto g in ViewBag.ListadoGastos)
-            {
-                <option value="@g.Nombre.ToString()">@g.Nombre</option>
-            }
-        </select>
-        <label for="descripcion">Descripcion:</label>
-        <input id="descripcion" type="text" name="descripcion" />
-        <br />
-        <label for="total">Monto a Pagar:</label>
-        <input id="total" type="text" name="monto" />
-        <br />
-        
-        <label for="fecha">Fecha:</label>
-        <input id="fecha" type="date" name="Fecha" />
-        <br />
-        <label for="nroRecibo">Nro. Recibo</label>
-        <input id="nroRecibo" type="number" name="nroRecibo" />
-        <br />
-        <input class="btn btn-primary" type="submit" value="Ingresar Pago" />
-        </form>
+<div id="MostrarUnico" class="d-flex justify-content-center">
+    <form action="/Pagos/pagonuevounico" method="post" class="form-card col-12">
+            
+        <div class="form-card-header">Agregar Pago Nuevo</div>
+        <div class="d-flex flex-column p-4">
+            <div class="mb-3 mt-3">
+                <label class="col-3" for="metodo">Metodo de Pago:</label>
+                <select class="col-6 form-control" id="metodo" name="metodoDePago">
+                    @foreach (MetodoDePago mp in Enum.GetValues(typeof(MetodoDePago)))
+                    {
+                        <option value="@mp">@mp</option>
+                    }
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="col-3" for="gasto">Elegir Gasto:</label>
+                <select class="col-6 form-control" id="gasto" name="gastoNombre">
+                    @foreach (Gasto g in ViewBag.ListadoGastos)
+                    {
+                        <option value="@g.Nombre.ToString()">@g.Nombre</option>
+                    }
+                </select>
+            </div>
+
+            <div class="mb-3 col-12">
+                <label class="col-3" for="descripcion">Descripcion:</label>
+                <input class="col-6 form-control" id="descripcion" type="text" name="descripcion" />
+            </div>
+
+            <div class="mb-3">
+                <label class="col-3" for="total">Monto a Pagar:</label>
+                <input class="col-6 form-control" id="total" type="text" name="monto" />
+            </div>
+
+            <div class="mb-3 ">
+                <label class="col-3" for="fecha">Fecha:</label>
+                <input class="col-6 form-control" id="fecha" type="date" name="Fecha" />
+            </div>
+
+            <div class="mb-3 ">
+                <label class="col-3" for="nroRecibo">Nro. Recibo</label>
+                <input class="col-6 form-control" id="nroRecibo" type="number" name="nroRecibo" />
+            </div>
+            <div class="col-12 text-center">
+                <input class="btn btn-primary" type="submit" value="Ingresar Pago" />
+            </div>
         </div>
+    </form>
+</div>
  
 
-    <div id="MostrarRecurrente" style="display:none;">
-    <form action="/Pagos/pagonuevorecurrente" method="post">
-        <label for="metodo">Metodo de Pago:</label>
-        <select id="metodo" name="MetodoDePago">
-            @foreach (MetodoDePago mp in Enum.GetValues(typeof(MetodoDePago)))
-            {
-                <option value="@mp">@mp</option>
-            }
-        </select>
-        <label for="gastoRec">Elegir Gasto:</label>
-        <select id="gastoRec" name="gastoNombre">
-            @foreach (Gasto g in ViewBag.ListadoGastos)
-            {
-                <option value="@g.Nombre.ToString()">@g.Nombre</option>
-            }
-        </select>
-        <label for="descripcion">Descripcion:</label>
-        <input id="descripcion" type="text" name="Descripcion" />
-        <br />
-        <label for="total">Monto a Pagar:</label>
-        <input id="total" type="text" name="Monto" />
-        <br />
-        <label for="fechaDesde">Fecha Desde:</label>
-        <input id="fechaDesde" type="date" name="FechaDesde" />
-        <br />
-        <label for="fechaHasta">Fecha Hasta: <span class="text-info">Solo si tiene fin.</span></label>
-        <input id="fechaHasta" type="date" name="fechaHasta" />
-        <br />
-        <input class="btn btn-primary" type="submit" value="Ingresar Pago" />
-    </form>
-        </div>
+    <div id="MostrarRecurrente" class="d-none justify-content-center">
+        <form action="/Pagos/pagonuevorecurrente" method="post" class="form-card col-12">
 
+            <div class="form-card-header">Agregar Pago Nuevo</div>
+        
+            <div class="d-flex flex-column p-4">
+       
 
+                <div class="mb-3">
+                    <label class="col-3" for="metodo">Metodo de Pago:</label>
+                <select class="col-6 form-control" id="metodo" name="MetodoDePago">
+                        @foreach (MetodoDePago mp in Enum.GetValues(typeof(MetodoDePago)))
+                        {
+                            <option value="@mp">@mp</option>
+                        }
+                    </select>
+                </div>
 
+                <div class="mb-3">
+                    <label class="col-3" for="gastoRec">Elegir Gasto:</label>
+                <select class="col-6 form-control" id="gastoRec" name="gastoNombre">
+                        @foreach (Gasto g in ViewBag.ListadoGastos)
+                        {
+                            <option value="@g.Nombre.ToString()">@g.Nombre</option>
+                        }
+                    </select>
+                </div>
 
+                <div class="mb-3">
+                    <label class="col-3" for="descripcion">Descripcion:</label>
+                <input class="col-6 form-control" id="descripcion" type="text" name="Descripcion" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="col-3" for="total">Monto a Pagar:</label>
+                <input class="col-6 form-control" id="total" type="text" name="Monto" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="col-3" for="fechaDesde">Fecha Desde:</label>
+                    <input class="col-6 form-control" id="fechaDesde" type="date" name="FechaDesde" />
+                </div>
+
+                <div class="mb-3">
+                    
+                    <label class="col-4" for="fechaHasta">Fecha Hasta: <span class="textinfo">Nota: Solo si tiene fin.</span></label>
+                    <input class="col-6 form-control" id="fechaHasta" type="date" name="fechaHasta" />
+                </div>
+
+                <div class="col-12 text-center">
+                    <input class="btn btn-primary" type="submit" value="Ingresar Pago" />
+                </div>
+            </div>
+        </form>
+    </div>
 
 <script>
     
     function TipoPago() {
-        let tipo = document.getElementById("tipo").value;
-        let mostrarUnico = document.getElementById("MostrarUnico");
-        let mostrarRecurrente = document.getElementById("MostrarRecurrente");
-        if(tipo === "0")
-        {
-            mostrarUnico.style.display = "none";
-            mostrarRecurrente.style.display = "none";
-
-        } else if(tipo === "1"){
-            mostrarUnico.style.display = "block";
-            mostrarRecurrente.style.display = "none";
-        } else if(tipo === "2") {
-            mostrarUnico.style.display = "none";
-            mostrarRecurrente.style.display = "block";
-        }
         
+        var tipo = document.getElementById("tipo").value;
+        var mUnico = document.getElementById("MostrarUnico");
+        var mRecurrente = document.getElementById("MostrarRecurrente");
+
+        if (tipo === "1") {
+          // show Único
+          mUnico.classList.remove('d-none');
+          mUnico.classList.add('d-flex');
+
+          // hide Recurrente
+          mRecurrente.classList.add('d-none');
+          mRecurrente.classList.remove('d-flex');
+        } else if (tipo === "2") {
+          // show Recurrente
+          mRecurrente.classList.remove('d-none');
+          mRecurrente.classList.add('d-flex');
+
+          // hide Único
+          mUnico.classList.add('d-none');
+          mUnico.classList.remove('d-flex');
+        }
     }
 </script>
