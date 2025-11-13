@@ -3,8 +3,9 @@
     ViewData["Title"] = "Gastos";
 }
 
-<h1>Gastos</h1>
-
+<header class="viewTitle d-flex justify-content-center">
+    <h1 class="">Gastos</h1>
+</header>
 
 @if(TempData["Error"] != null)
 {
@@ -16,7 +17,7 @@
 }
 
 <br />
-<div class="tabla-borde table-responsive">
+<div class="tabla-borde table-responsive m-4">
     <table class="table table-striped table-hover mb-0">
         <thead class="tabla-encabezado">
         <tr>

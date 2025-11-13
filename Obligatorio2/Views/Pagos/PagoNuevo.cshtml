@@ -29,13 +29,10 @@
     </div>
 </div>
 
-<br />
-<br />
-
-<div id="MostrarUnico" class="d-flex justify-content-center">
-    <form action="/Pagos/pagonuevounico" method="post" class="form-card col-12">
-            
-        <div class="form-card-header">Agregar Pago Nuevo</div>
+<form action="/Pagos/pagonuevounico" method="post" class="">
+<div id="MostrarUnico"  class="container d-flex justify-content-center">
+    <div class="card col-6 d-flex">
+        <div class="card-header">Agregar Pago Nuevo</div>
         <div class="d-flex flex-column p-4">
             <div class="mb-3 mt-3">
                 <label class="col-3" for="metodo">Metodo de Pago:</label>
@@ -80,9 +77,9 @@
                 <input class="btn btn-primary" type="submit" value="Ingresar Pago" />
             </div>
         </div>
-    </form>
+    
 </div>
- 
+ </form>
 
     <div id="MostrarRecurrente" class="d-none justify-content-center">
         <form action="/Pagos/pagonuevorecurrente" method="post" class="form-card col-12">

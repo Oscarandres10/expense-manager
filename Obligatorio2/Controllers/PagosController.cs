@@ -1,5 +1,5 @@
 ﻿using Dominio;
-
+using System.Globalization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Obligatorio2.Controllers
@@ -110,6 +110,7 @@ namespace Obligatorio2.Controllers
             int mes = DateTime.Now.Month;
             int anio = DateTime.Now.Year;
             ViewBag.Mes = mes;
+            ViewBag.MesNombre = DateTime.Now.ToString("MMMM", new CultureInfo("es-UY")).ToUpper();
             ViewBag.Anio = anio;
             ViewBag.ListadoEquipo = miSistema.PagosMensualPorEquipo(u, mes, anio);
             ViewBag.Equipo = u.Equipo.Nombre;
@@ -124,6 +125,7 @@ namespace Obligatorio2.Controllers
             Usuario u = miSistema.BuscarUsuarioPorCorreo(HttpContext.Session.GetString("email"));
 
             ViewBag.Mes = mes;
+            ViewBag.MesNombre = new DateTime(2000, mes, 1).ToString("MMMM", new CultureInfo("es-UY")).ToUpper();
             ViewBag.Anio = anio;
             ViewBag.ListadoEquipo = miSistema.PagosMensualPorEquipo(u, mes, anio);
             ViewBag.Equipo = u.Equipo.Nombre;

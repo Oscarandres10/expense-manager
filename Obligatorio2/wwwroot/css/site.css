@@ -1,10 +1,12 @@
-:root {
+﻿:root {
     --azul: #103661;
     --gris: #D8E1E6;
     --verde: #2ecc71;
     --blanco: #FFF;
     --color1: #f7fafc; /* celestito */
 }
+
+
 
 
 html {
@@ -120,8 +122,6 @@ height: 150px;
 
 /* TABLAS MODIFICADAS */
 
-
-/* ========= Tables ========= */
 .tabla-borde {
     background: var(--gris);
     border: 2px solid var(--azul);
@@ -166,133 +166,170 @@ height: 150px;
         border-top-right-radius: 10px;
     }
 
-/* ========= Cards (Bootstrap) ========= */
 
-.card {
-    background: #fff;
-    border: 2px solid var(--azul);
-    overflow: hidden;
+.tabla-text {
+    font-size: 1rem; 
 }
 
-.card-header {
-    background: var(--azul);
-    color: #fff;
-    text-align: center;
-    padding: 1rem;
-    font-weight: 600;
-    font-size: 1.2rem;
+
+@media (max-width: 992px) {
+    .tabla-text {
+        font-size: 0.83rem;
+    }
+    
 }
 
-.card-body {
-    background: var(--color1);
-    padding: 1.5rem;
-    border: solid 2px var(--azul);
-    margin: 20px;
+@media (max-width: 768px) {
+    .tabla-text {
+        font-size: 0.65rem;
+    }
+    .nav-link {
+        font-size: 0.9rem;
+    }
 }
-    .card-body strong {
-        color: var(--azul);
+
+    
+    @media (max-width: 576px) {
+        .tabla-text {
+            font-size: 0.6rem;
+        }
+
+        
     }
 
-.puntito {
-    width: 15px;
-    height: 15px;
-    border-radius: 50%;
-    background: #f39c12;
-    box-shadow: 0 0 0 4px rgba(243,156,18,.15);
-}
 
 
-/*  FORMULARIOS */
-/* = Form Card (specialization of .card) = */
-.form-card {
+
+
+    /* ========= Cards (Bootstrap) ========= */
+
+    .card {
+        background: #fff;
+        border: 2px solid var(--azul);
+        overflow: hidden;
+    }
+
+    .card-header {
+        background: var(--azul);
+        color: #fff;
+        text-align: center;
+        padding: 1rem;
+        font-weight: 600;
+        font-size: 1.2rem;
+    }
+
+    .card-body {
+        background: var(--color1);
+        padding: 1.5rem;
+        border: solid 2px var(--azul);
+        margin: 20px;
+    }
+
+        .card-body strong {
+            color: var(--azul);
+        }
+
+    .puntito {
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background: #f39c12;
+        box-shadow: 0 0 0 4px rgba(243,156,18,.15);
+    }
+
+
+    /*  FORMULARIOS */
+
+    /* = Form Card (specialization of .card) = */
+    /*.form-card {
     max-width: 800px;
 }
 
     .form-card.compact {
         max-width: 420px;
-    }
-/* use when needed */
+    }*/
+    /* use when needed */
 
-label {
-    font-weight: 600;
-    color: var(--azul);
-    margin-bottom: .25rem;
-}
-
-.form-control, .form-select {
-    border: 2px solid var(--azul);
-    border-radius: .5rem;
-    padding: .55rem .75rem;
-    font-size: .95rem;
-}
-
-    .form-control:focus, .form-select:focus {
-        box-shadow: 0 0 0 3px rgba(16,54,97,.2);
-        border-color: var(--azul);
+    label {
+        font-weight: 600;
+        color: var(--azul);
+        margin-bottom: .25rem;
     }
 
-
-
-
-
-/* ========= Profile Card ========= */
-.profile-card {
-    max-width: 520px;
-    margin: 48px auto;
-}
-
-    .profile-card .tarjeta { /* optional if you wrap with .card directly */
-        border-radius: 14px;
+    .form-control, .form-select {
+        border: 2px solid var(--azul);
+        border-radius: .5rem;
+        padding: .55rem .75rem;
+        font-size: .95rem;
     }
 
-.profile-header { /* reuse .card-header if you like; kept for custom paddings */
-    background: var(--azul);
-    color: #fff;
-    font-weight: 700;
-    padding: 14px 18px;
-    font-size: 1.25rem;
-}
+        .form-control:focus, .form-select:focus {
+            box-shadow: 0 0 0 3px rgba(16,54,97,.2);
+            border-color: var(--azul);
+        }
 
-.profile-body {
-    padding: 22px;
-}
 
-.avatar-wrap {
-    width: 110px;
-    height: 110px;
-    border: 4px solid #fff;
-    outline: 2px solid var(--azul);
-    border-radius: 50%;
-    overflow: hidden;
-    margin: -56px auto 16px;
-    background: #EAF0F4;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 42px;
-    color: var(--azul);
-    font-weight: 800;
-}
 
-.info-row {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    padding: 10px 0;
-    border-bottom: 1px solid rgba(16,54,97,.15);
-}
 
-    .info-row:last-child {
-        border-bottom: none;
+
+    /* ========= Profile Card ========= */
+    .profile-card {
+        max-width: 520px;
+        margin: 48px auto;
     }
 
-.info-label {
-    width: 160px;
-    color: var(--azul);
-    font-weight: 700;
-}
+        .profile-card .tarjeta { /* optional if you wrap with .card directly */
+            border-radius: 14px;
+        }
 
-.info-value {
-    flex: 1;
-    color: #0b2545;
-}
+    .profile-header { /* reuse .card-header if you like; kept for custom paddings */
+        background: var(--azul);
+        color: #fff;
+        font-weight: 700;
+        padding: 14px 18px;
+        font-size: 1.25rem;
+    }
+
+    .profile-body {
+        padding: 22px;
+    }
+
+    .avatar-wrap {
+        width: 110px;
+        height: 110px;
+        border: 4px solid #fff;
+        outline: 2px solid var(--azul);
+        border-radius: 50%;
+        overflow: hidden;
+        margin: -56px auto 16px;
+        background: #EAF0F4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 42px;
+        color: var(--azul);
+        font-weight: 800;
+    }
+
+    .info-row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(16,54,97,.15);
+    }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+    .info-label {
+        width: 160px;
+        color: var(--azul);
+        font-weight: 700;
+    }
+
+    .info-value {
+        flex: 1;
+        color: #0b2545;
+    }
