@@ -200,7 +200,7 @@ height: 150px;
 
 
 
-    /* ========= Cards (Bootstrap) ========= */
+    /*  Cards (Bootstrap)  */
 
     .card {
         background: #fff;
@@ -261,16 +261,6 @@ height: 150px;
 
     /*  FORMULARIOS */
 
-    /* = Form Card (specialization of .card) = */
-    /*.form-card {
-    max-width: 800px;
-}
-
-    .form-card.compact {
-        max-width: 420px;
-    }*/
-    /* use when needed */
-
     label {
         font-weight: 600;
         color: var(--azul);
@@ -293,7 +283,7 @@ height: 150px;
 
 
 
-    /* ========= Para el Perfil  ========= */
+    /* Para el Perfil   */
 
     .card-perfil {
         max-width: 520px;

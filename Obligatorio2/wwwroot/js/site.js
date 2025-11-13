@@ -20,19 +20,19 @@ function TipoPago() {
     var mRecurrente = document.getElementById("MostrarRecurrente");
 
     if (tipo === "1") {
-        // show Único
+        
         mUnico.classList.remove('d-none');
         mUnico.classList.add('d-flex');
 
-        // hide Recurrente
+        
         mRecurrente.classList.add('d-none');
         mRecurrente.classList.remove('d-flex');
     } else if (tipo === "2") {
-        // show Recurrente
+       
         mRecurrente.classList.remove('d-none');
         mRecurrente.classList.add('d-flex');
 
-        // hide Único
+        
         mUnico.classList.add('d-none');
         mUnico.classList.remove('d-flex');
     }
