@@ -539,7 +539,7 @@ namespace Dominio
         public string PalabraReducida(string palabra, int num)
         {
             if (string.IsNullOrEmpty(palabra)) throw new Exception("Palabra a reducir no puede ser vacia.");
-            if (num > 0) throw new Exception("El numero de cantidad de letras tiene que ser mayor a 0");
+            if (num <= 0) throw new Exception("El numero de cantidad de letras tiene que ser mayor a 0");
             string reducida = "";
             
             for(int x = 0; x < num && x < palabra.Length; x++)
