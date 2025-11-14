@@ -100,7 +100,8 @@ namespace Dominio
             }
             else
             {
-                   // Ago aca tambien lo mismo para la fecha desde oer para el hasto controlo si con el comienzo del mes.
+                   // Ago aca tambien lo mismo para la fecha desde
+                   // para la fecha hasta controlo si con el comienzo del mes.
                 return _fechaDesde <= esteMesFinal && _fechaHasta >= esteMes;
             }
         }

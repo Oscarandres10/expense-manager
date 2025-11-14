@@ -211,6 +211,29 @@ namespace Dominio
             return buscado;
         }
 
+
+        /// <summary>
+        /// 
+        /// Obtengo un lista de usuarios que pertenecen a un Equipo
+        /// el parametro lo obtengo del Equipo de ese usuario.
+        /// 
+        /// </summary>
+        /// <param name="u">
+        /// 
+        /// el objeto Usuario donde se obtiene el equipo.
+        /// 
+        /// </param>
+        /// <returns>
+        /// 
+        /// Devuelve un listado de los usuarios que pertenecen al Equipo
+        /// y se devuelve ordenados que se determina en la clase Usuario.
+        /// 
+        /// </returns>
+        /// <exception cref="Exception">
+        /// 
+        /// Cuando el objeto Equipo no Existe.
+        /// 
+        /// </exception>
         public List<Usuario> UsuariosPorEquipo(Usuario u)
         {
             Equipo elEquipo = EquipoPorId(u.Equipo.IdEquipo);
@@ -280,6 +303,29 @@ namespace Dominio
             }
         }
 
+        
+      
+        /// <summary>
+        /// 
+        /// Se edita los datos de un Gasto existente.
+        /// Busco al gasto por el Nombre en el sistema.
+        /// Si los datos nuevos son validos, se actualiza.
+        /// 
+        /// </summary>
+        /// <param name="nombreViejo">
+        /// Nombre viejo (original) del gasto que esta en el sistema.</param>
+        /// <param name="nombre">
+        /// Nuevo nombre para cambiar.</param>
+        /// <param name="descripcion">
+        ///  La Nueva descripción para cambiar.</param>
+        /// <exception cref="Exception">
+        /// 
+        /// Se lanza cuando el nombre Viejo es vacío, 
+        /// cuando el nuevo nombre o la descripción son vacíos, 
+        /// Si el Objeto gasto buscado por Nombre Viejo es nulo.
+        /// Si ya existe otro gasto con ese nombre.
+        /// 
+        /// </exception>
         public void EditoGasto(string nombreViejo, string nombre, string descripcion)
         {
             if (string.IsNullOrEmpty(nombreViejo)) throw new Exception("Nombre Original no puede ser Vacio");
@@ -327,15 +373,27 @@ namespace Dominio
 
         /// <summary>
         /// 
-        /// Este Es un Metodo Para Realizar una Lista de todos los Pagos que Realizo un Usuario.
+        /// Obtener una lista de todos los pagos que realizo un usuario.
         /// Primero se identifica al Usuario por su correo Electronico.
-        /// Se recorre toda la lista de Pagos para identificar si el pago correspondiente es del Usuario seleccionado 
-        /// Con cada Confirmacion se Agrega el Pago encontrado, a una nueva lista de Pagos.
+        /// Se recorre toda la lista de Pagos y creo una nueva lista de pagos 
+        /// pero solo si se confirma que pertenece al usuario
         /// 
         /// </summary>
-        /// <param name="correo"></param>
-        /// <returns></returns>
-        /// <exception cref="Exception"></exception>
+        /// <param name="correo">
+        /// 
+        /// El Correo del usuario para obtener los pagos.
+        /// 
+        /// </param>
+        /// <returns>
+        /// 
+        /// Devuelve un listado de Pagos hechos por el Usuario. 
+        /// 
+        /// </returns>
+        /// <exception cref="Exception">
+        /// 
+        /// Cuando el usuario no Existe.
+        /// 
+        /// </exception>
         public List<Pago> PagosPorUsuario(string correo)
         {
             List<Pago> listado = new List<Pago>();
@@ -349,6 +407,7 @@ namespace Dominio
             listado.Sort(); // Mayor a Menor DESC
             return listado;
         }
+
         public List <Pago> PagosMensualPorUsuario(Usuario u)
         {
             int mes = DateTime.Now.Month;
@@ -399,13 +458,28 @@ namespace Dominio
 
         /// <summary>
         /// 
-        /// 
+        /// Aca Genero un Correo Automatico con los cant de letras (3) de datos del Nombre y Apellido.
+        /// nombre+apellido@laempresa.com,
+        /// Si usuario Existe se empieza a agregar un numero nombre+apellido+numero@laempresa.com
         /// 
         /// </summary>
-        /// <param name="elUsuario"></param>
-        /// <returns></returns>
-        /// <exception cref="Exception"></exception>
-        
+        /// <param name="elUsuario">
+        /// 
+        /// El objeto Usuario donde se recibe la informacion y se le asgnamos el correo.
+        /// 
+        /// </param>
+        /// <returns>
+        /// 
+        /// Devuelve el correo electrónico generado para el usuario.
+        /// 
+        /// </returns>
+        /// 
+        /// <exception cref="Exception">
+        /// 
+        /// Si el Objeto Usuario era nulo, nos da aviso de la Exception. 
+        /// 
+        /// </exception>
+
         public string GenerarCorreo(Usuario elUsuario)
         {
             if (elUsuario == null) throw new Exception("El usuario no puede ser nulo");
@@ -430,8 +504,42 @@ namespace Dominio
 
         }
 
+
+
+        /// <summary>
+        /// 
+        /// Aca Puedo reducir palabras (string) Con la cantidad que quiero de letras. 
+        /// Contando de la primera.
+        /// 
+        /// </summary>
+        /// <param name="palabra">
+        /// 
+        /// La palabra es el string a reducir.
+        /// 
+        /// </param>
+        /// <param name="num">
+        /// 
+        /// El numero Con la cantidad de las primeras letras que se quiere de ese string
+        /// 
+        /// </param>
+        /// 
+        /// <returns>
+        /// 
+        /// Se devuela un String con la palabra reducida.
+        /// 
+        /// </returns>
+        /// 
+        /// <exception cref="Exception">
+        /// 
+        /// Cuando el string "palabra" es vacio. 
+        /// Cuando el int "num" es 0 o menor.
+        /// 
+        /// </exception>
+        /// 
         public string PalabraReducida(string palabra, int num)
         {
+            if (string.IsNullOrEmpty(palabra)) throw new Exception("Palabra a reducir no puede ser vacia.");
+            if (num > 0) throw new Exception("El numero de cantidad de letras tiene que ser mayor a 0");
             string reducida = "";
             
             for(int x = 0; x < num && x < palabra.Length; x++)
